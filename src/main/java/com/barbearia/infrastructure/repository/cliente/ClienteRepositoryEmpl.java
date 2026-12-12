@@ -2,7 +2,6 @@ package com.barbearia.infrastructure.repository.cliente;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import org.springframework.stereotype.Repository;
 
@@ -50,9 +49,9 @@ public class ClienteRepositoryEmpl implements ClienteRepository {
 	}
 	
 	@Override
-	public void remove(UUID id) {
+	public void remove(ClienteId id) {
 		
-		clienteRepository.deleteById(id);
+		clienteRepository.deleteById(id.id());
 	
 	}
 }

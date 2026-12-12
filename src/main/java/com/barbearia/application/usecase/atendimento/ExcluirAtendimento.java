@@ -26,18 +26,16 @@ public class ExcluirAtendimento {
 		this.clienteRepository = clienteRepository;
 	}
 
-
-
 	@Transactional
-	public void excluir(UUID atendimentoId) {
+	public void excluir(UUID id) {
 		
-		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
+		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(id))
 				.orElseThrow(() -> new ApplicationException("Atendimento Não Encontrado"));
 		
 		atendimento.excluirAtendimento();
 		
 		atendimentoRepository.remove(atendimento.getId());
-		clienteRepository.remove(atendimento.getClienteId().id());
+		clienteRepository.remove(atendimento.getClienteId());
 	}
 
 }

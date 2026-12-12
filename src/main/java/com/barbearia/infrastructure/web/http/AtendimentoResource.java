@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.barbearia.application.dto.request.AdicionarProdutoRequest;
 import com.barbearia.application.dto.response.AtendimentoResponse;
 import com.barbearia.application.usecase.atendimento.AdicionarProdutoAoAtendimento;
+import com.barbearia.application.usecase.atendimento.AtendimentosCancelados;
 import com.barbearia.application.usecase.atendimento.BuscarAtendimentoAtual;
 import com.barbearia.application.usecase.atendimento.CancelarAtendimento;
 import com.barbearia.application.usecase.atendimento.ChamarProximoCliente;
@@ -25,6 +26,7 @@ import com.barbearia.application.usecase.atendimento.ListarAtendimentos;
 @RequestMapping ("/atendimento")
 public class AtendimentoResource {
 	
+	private final AtendimentosCancelados atendimentosCancelados;
 	private final ChamarProximoCliente chamarProximoCliente;
 	private final CancelarAtendimento cancelarAtendimento;
 	private final ListarAtendimentos listarAtendimentos;
@@ -34,7 +36,7 @@ public class AtendimentoResource {
 
 	public AtendimentoResource(ChamarProximoCliente chamarProximoCliente, CancelarAtendimento cancelarAtendimento,
 			ListarAtendimentos listarAtendimentos, AdicionarProdutoAoAtendimento adicionarProdutoAoAtendimento,
-			BuscarAtendimentoAtual buscarAtendimentoAtual, ExcluirAtendimento excluirAtendimento) {
+			BuscarAtendimentoAtual buscarAtendimentoAtual, ExcluirAtendimento excluirAtendimento, AtendimentosCancelados atendimentosCancelados) {
 		super();
 		this.chamarProximoCliente = chamarProximoCliente;
 		this.cancelarAtendimento = cancelarAtendimento;
@@ -42,28 +44,40 @@ public class AtendimentoResource {
 		this.adicionarProdutoAoAtendimento = adicionarProdutoAoAtendimento;
 		this.buscarAtendimentoAtual = buscarAtendimentoAtual;
 		this.excluirAtendimento = excluirAtendimento;
+		this.atendimentosCancelados = atendimentosCancelados;
 	}
 
+	//findAll = Buscar Todos Atendimento ativos
 	@GetMapping
 	public ResponseEntity<List<AtendimentoResponse>> listar() {
 		 return ResponseEntity.ok().body(listarAtendimentos.listar());
-	}	
+	}
 	
+	//Buscar Atendimento Atual (Metodo De Enum == ATENDIMENTO_EM_ANDAMENTO)
 	@GetMapping ("/atual")
 	public ResponseEntity<AtendimentoResponse> buscar() {
 		return ResponseEntity.ok().body(buscarAtendimentoAtual.buscar());
 	}
 	
+	//Mostrar = Mostrar Todos Clientes Que Foram Embora == enum.CANCELADO
+	@GetMapping("/cancelados")
+	public ResponseEntity <List<AtendimentoResponse>> buscarCancelados() {
+		return ResponseEntity.ok().body(atendimentosCancelados.buscarCancelados());
+	}
+	
+	//Chamar Proximo = Chama o proximo na fila (Metodo de Enum ==AGUARDANDO_NA_FILA + Validação de Quem Chegou 1)
 	@PutMapping ("/chamar-proximo")
 	public ResponseEntity<AtendimentoResponse> chamar() {
 		return ResponseEntity.ok().body(chamarProximoCliente.chamar());
 	}
 	
+	//Adicionar Produto = Adiciona o Produto Ao Atendimento(Faz Validação se o Atendimento e valido)
 	@PutMapping("/{id}/adiciona-produto")
 	public ResponseEntity<AtendimentoResponse> adicionar(@PathVariable UUID id,@RequestBody AdicionarProdutoRequest request) {
 		return ResponseEntity.ok().body(adicionarProdutoAoAtendimento.adicionar(id, request));
 	}
-
+	
+	//Cancelar = Cancelar Atendimento e deixa salvo o registro do cliente ir embora(Para Verificar Cliente Que Vao Embora)
 	@PutMapping ("/{id}/cancelar")
 	public ResponseEntity<Void> cancelar(@PathVariable UUID id) {
 		cancelarAtendimento.cancelar(id);
@@ -71,10 +85,11 @@ public class AtendimentoResource {
 		return ResponseEntity.ok().build();
 	}
 	
+	//Excluir = Excluir Cliente (Clientes Que Nao Sao Util salvar ou Registrados errados)
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> excluir(@PathVariable UUID id) {
 		excluirAtendimento.excluir(id);
-		
+	
 		return ResponseEntity.noContent().build();
 	}
 

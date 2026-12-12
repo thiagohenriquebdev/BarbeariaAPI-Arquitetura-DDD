@@ -17,7 +17,7 @@ public class ListarClientes {
 		this.repository = repository;
 	}
 	
-	public List<ClienteResponse> findAll() {
+	public List<ClienteResponse> listar() {
 		return repository.findAll().stream()
 				.map(ClienteResponse::from).toList();
 		}

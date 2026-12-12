@@ -42,8 +42,6 @@ public class AdicionarProdutoAoAtendimento {
 		Produto produto = produtoRepository.findById(new ProdutoId(request.produtoId()))
 				.orElseThrow(() -> new ApplicationException("Produto não encontrado"));
 
-
-
 		atendimento.adicionarProduto(produto.getId(), request.quantidade(), produto.getValor());
 		
 		produto.baixarEstoque(request.quantidade());

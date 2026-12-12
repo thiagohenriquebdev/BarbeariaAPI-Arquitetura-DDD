@@ -1,5 +1,7 @@
 package com.barbearia.domain.model.cliente;
 
+import com.barbearia.domain.exception.DomainException;
+
 public class Cliente {
 	
 	private ClienteId id;
@@ -8,6 +10,8 @@ public class Cliente {
 	
 	public Cliente(ClienteId id, String nome) {
 		super();
+		if (nome ==null || nome.isBlank()) throw new DomainException("Nome nao Pode Ser Null e String Vazia");
+		
 		this.id = id;
 		this.nome = nome;
 
@@ -31,5 +35,12 @@ public class Cliente {
 
 	public void setNome(String nome) {
 		this.nome = nome;
+	}
+	
+	public void alterarNome(String nome) {
+		
+		if (nome ==null || nome.isBlank()) throw new DomainException("Nome nao Pode Ser Null e String Vazia");
+		
+		this.nome=nome;
 	}
 }

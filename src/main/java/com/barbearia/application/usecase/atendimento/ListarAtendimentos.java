@@ -23,6 +23,7 @@ public class ListarAtendimentos {
 	}
 	
 	public List<AtendimentoResponse> listar() {
+		
 		return atendimentoRepository.findAll()
 				.stream()
 				.map(atendimento -> {

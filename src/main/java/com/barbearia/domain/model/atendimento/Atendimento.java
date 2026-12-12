@@ -19,6 +19,7 @@ public class Atendimento {
 	private StatusAtendimento statusAtendimento;
 	private ClienteId clienteId;
 	private List<ItemAtendimento> items = new ArrayList<>();
+
 	
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
 			StatusAtendimento statusAtendimento) {
@@ -84,52 +85,39 @@ public class Atendimento {
 	}
 	
 	public void adicionarProduto(ProdutoId produtoId,int quantidade ,double valor_unitario) {
-		if (quantidade <= 0) {
-			throw new DomainException("Quantidade Tem Que Ser Maior Que 0");
-		}
-		if (valor_unitario <= 0) {
-			throw new DomainException("Valor Nao Pode Ser Menor Que 0");
-		}
+		if (quantidade <= 0) throw new DomainException("Quantidade Tem Que Ser Maior Que 0");
+		if (valor_unitario <= 0) throw new DomainException("Valor Nao Pode Ser Menor Que 0");
 		if (statusAtendimento !=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO &&
-				statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA) {
-			throw new DomainException("So e Possivel Adicionar Produto em Cliente em Andamento ou Na Fila");
-		}
+				statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA) throw new DomainException("So e Possivel Adicionar Produto em Cliente em Andamento ou Na Fila");
+		
 		items.add(new ItemAtendimento(produtoId, quantidade, valor_unitario));	
 	}
 	
 	public void iniciarAtendimento() {
-		if (statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) {
-			throw new DomainException("So e Possivel Chamar Cliente que esta na Fila!");
-		}
+		if (statusAtendimento != StatusAtendimento.AGUARDANDO_FILA)	throw new DomainException("So e Possivel Chamar Cliente que esta na Fila!");
+		
 		this.statusAtendimento=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO;
 		this.dataAtendimento=Instant.now();
 	}
 	
 	public void finalizar() {
-		if (statusAtendimento != StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO) {
-			throw new DomainException("So e Possivel Finalizar Atendimento em Andamento");
-		}
+		if (statusAtendimento != StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO) throw new DomainException("So e Possivel Finalizar Atendimento em Andamento");
+		
 		this.statusAtendimento=statusAtendimento.ATENDIMENTO_FINALIZADO;
 		this.terminioAtendimento=Instant.now();
 				
 	}
 	
 	public void cancelar() {
-		if(statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) {
-		 throw new  DomainException("So Pode Cancelar quem esta na fila");
-		}
-		if(!items.isEmpty()) {
-			throw new DomainException("So Pode Cancelar Clientes que Nao Contem Produtos Consumidos!");
-		}
+		
+		if(statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) throw new  DomainException("So Pode Cancelar quem esta na fila");
+		if(!items.isEmpty()) throw new DomainException("So Pode Cancelar Clientes que Nao Contem Produtos Consumidos!");
 		
 		this.statusAtendimento=StatusAtendimento.CANCELADO;
 	}
 	
 	public void excluirAtendimento() {
-		if (!items.isEmpty()) {
-			throw new DomainException("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.");
-		}
-		
+		if (!items.isEmpty()) throw new DomainException("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.");
 	}
 	
 	public List<ItemAtendimento> getItems() {
