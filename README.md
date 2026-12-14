@@ -19,10 +19,10 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 
 - **Fila por ordem de chegada:** ao cadastrar o cliente, ele entra automaticamente na fila.
 - **Chamar o próximo:** o primeiro da fila passa para `ATENDIMENTO_EM_ANDAMENTO`, com o horário de início registrado.
-- **Consultar o atendimento atual**, **cancelar** quem ainda está na fila e **excluir** atendimentos.
+- **Consultar o atendimento atual** e os **cancelados**, **cancelar** quem ainda está na fila e **excluir** atendimentos.
 - **Adicionar produtos ao atendimento** com baixa de estoque validada no domínio.
 - **Finalizar o atendimento** informando a forma de pagamento (`DINHEIRO`, `CARTAO` ou `PIX`).
-- **CRUD completo** de produtos e categorias.
+- **CRUD completo** de produtos e categorias, e cadastro, consulta e alteração de clientes.
 - **Tratamento global de exceções** com `@RestControllerAdvice`, convertendo cada tipo de erro no status HTTP adequado.
 
 ---
@@ -59,6 +59,7 @@ src/main/java/com/barbearia
 **Decisões principais**
 
 - O **modelo de domínio é separado das entidades JPA**. Os mappers convertem um no outro, então as regras não dependem do banco.
+- Os **itens do atendimento** (`ItemAtendimento`) têm identidade própria e são mapeados como `@OneToMany` com `cascade` e `orphanRemoval` a partir do `Atendimento`.
 - As **transições de estado ficam na própria entidade**. Exemplo: `Atendimento.iniciarAtendimento()` só aceita clientes com status `AGUARDANDO_FILA`, e `Produto.baixarEstoque()` impede estoque negativo.
 - Cada camada tem a **sua própria exceção**, e o handler global decide o status HTTP.
 
@@ -72,18 +73,21 @@ src/main/java/com/barbearia
 |---|---|---|
 | `POST` | `/cliente` | Cadastra o cliente e o coloca na fila |
 | `GET` | `/cliente` | Lista os clientes |
+| `GET` | `/cliente/{id}` | Busca um cliente |
+| `PUT` | `/cliente/{id}` | Altera o nome do cliente |
 | `GET` | `/atendimento` | Lista os atendimentos |
 | `GET` | `/atendimento/atual` | Retorna o cliente em atendimento |
+| `GET` | `/atendimento/cancelados` | Lista os atendimentos cancelados |
 | `PUT` | `/atendimento/chamar-proximo` | Chama o próximo da fila |
 | `PUT` | `/atendimento/{id}/adiciona-produto` | Adiciona um produto ao atendimento e baixa o estoque |
 | `PUT` | `/atendimento/{id}/cancelar` | Cancela um atendimento que ainda está na fila |
 | `DELETE` | `/atendimento/{id}` | Exclui um atendimento |
 
-### Pagamento — `/pagamento`
+### Finalização — `/atendimento/finalizar`
 
 | Método | Rota | Descrição |
 |---|---|---|
-| `PUT` | `/pagamento` | Finaliza o atendimento em andamento com a forma de pagamento |
+| `PUT` | `/atendimento/finalizar` | Finaliza o atendimento em andamento com a forma de pagamento |
 
 ### Produtos — `/produto`
 
@@ -144,7 +148,7 @@ src/main/java/com/barbearia
 }
 ```
 
-**Finalizar com pagamento** — `PUT /pagamento`
+**Finalizar com pagamento** — `PUT /atendimento/finalizar`
 
 ```json
 { "formaPagamento": "PIX" }
@@ -188,7 +192,8 @@ A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (
 
 ## 🗺️ Próximos passos
 
-- [ ] Persistir os itens do atendimento (necessário para fechar o valor total no pagamento)
+- [x] Mapear o relacionamento `Atendimento` → `ItemAtendimento` (`@OneToMany` / `@ManyToOne`)
+- [ ] Gravar os itens do atendimento ao salvar (necessário para fechar o valor total no pagamento)
 - [ ] Bean Validation nos requests (`@Valid`, `@NotBlank`, `@Positive`)
 - [ ] Respostas de erro em JSON padronizado (`status`, `mensagem`, `timestamp`)
 - [ ] `201 Created` nos endpoints de cadastro
