@@ -7,11 +7,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.barbearia.application.dto.request.PagamentoRequest;
-import com.barbearia.application.dto.response.FinalizarResponse;
+import com.barbearia.application.dto.response.FinalizarAtendimentoResponse;
 import com.barbearia.application.usecase.pagamento.FinalizarAtendimento;
 
 @RestController
-@RequestMapping ("/pagamento")
+@RequestMapping ("atendimento/finalizar")
 public class PagamentoResource {
 	
 	private final FinalizarAtendimento finalizarAtendimento;
@@ -22,7 +22,7 @@ public class PagamentoResource {
 	}
 	
 	@PutMapping
-	public ResponseEntity<FinalizarResponse> finalizar(@RequestBody PagamentoRequest pagamentoRequest) {
+	public ResponseEntity<FinalizarAtendimentoResponse> finalizar(@RequestBody PagamentoRequest pagamentoRequest) {
 		return ResponseEntity.ok().body(finalizarAtendimento.finalizar(pagamentoRequest));	
 	}
 

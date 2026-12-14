@@ -2,18 +2,23 @@ package com.barbearia.infrastructure.entity;
 
 import java.util.UUID;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
 @Table (name ="atendimento_produto")
-public class AtendimentoProdutoEntity {
+public class ItemAtendimentoEntity {
 	
 	@Id
 	private UUID id;
+	
+	private int quantidade;
+	private double valor;
 	
 	@ManyToOne 
 	@JoinColumn (name = "atendimento_id")
@@ -22,20 +27,18 @@ public class AtendimentoProdutoEntity {
 	@ManyToOne
 	@JoinColumn (name = "produto_id")
 	private ProdutoEntity produto ;
-	
-	private int quantidade;
-	
-	private double valor;
 
+	public ItemAtendimentoEntity() {
+	}
 
-	public AtendimentoProdutoEntity(UUID id, AtendimentoEntity atendimento, ProdutoEntity produto, int quantidade,
-			double valor) {
+	public ItemAtendimentoEntity(UUID id, int quantidade, double valor, AtendimentoEntity atendimento,
+			ProdutoEntity produto) {
 		super();
 		this.id = id;
-		this.atendimento = atendimento;
-		this.produto = produto;
 		this.quantidade = quantidade;
 		this.valor = valor;
+		this.atendimento = atendimento;
+		this.produto = produto;
 	}
 
 	public UUID getId() {
@@ -44,22 +47,6 @@ public class AtendimentoProdutoEntity {
 
 	public void setId(UUID id) {
 		this.id = id;
-	}
-
-	public AtendimentoEntity getAtendimento() {
-		return atendimento;
-	}
-
-	public void setAtendimento(AtendimentoEntity atendimento) {
-		this.atendimento = atendimento;
-	}
-
-	public ProdutoEntity getProduto() {
-		return produto;
-	}
-
-	public void setProduto(ProdutoEntity produto) {
-		this.produto = produto;
 	}
 
 	public int getQuantidade() {
@@ -77,7 +64,23 @@ public class AtendimentoProdutoEntity {
 	public void setValor(double valor) {
 		this.valor = valor;
 	}
-	
-	
 
+	public AtendimentoEntity getAtendimento() {
+		return atendimento;
+	}
+
+	public void setAtendimento(AtendimentoEntity atendimento) {
+		this.atendimento = atendimento;
+	}
+
+	public ProdutoEntity getProduto() {
+		return produto;
+	}
+
+	public void setProduto(ProdutoEntity produto) {
+		this.produto = produto;
+	}
+	
+	
+	
 }

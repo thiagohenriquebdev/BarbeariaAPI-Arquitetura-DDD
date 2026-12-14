@@ -2,6 +2,7 @@ package com.barbearia.domain.enums;
 
 public enum FormaPagamento {
 	
+	PENDENTE("Pendente"),
 	DINHEIRO("Dinheiro"),
 	CARTAO("Cartao"),
 	PIX("Pix");

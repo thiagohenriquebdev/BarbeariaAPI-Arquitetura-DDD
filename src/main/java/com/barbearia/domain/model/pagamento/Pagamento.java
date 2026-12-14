@@ -71,11 +71,12 @@ public class Pagamento {
 		this.formaPagamento = formaPagamento;
 	}
 	
-	public void confirma() {
-		if (statusPagamento == StatusPagamento.PAGO ) {
-			throw new DomainException("Pagamento Ja foi Confirmado");
-		}
-		this.statusPagamento=statusPagamento.PAGO;	
+	public void confirma(FormaPagamento formaPagamento) {
+		if (formaPagamento ==FormaPagamento.PENDENTE ) throw new DomainException("Necessario Informa A forma de pagamento");
+
+		
+		 this.statusPagamento=StatusPagamento.PAGO;
+		 this.formaPagamento=formaPagamento;
 	}
 	
 	

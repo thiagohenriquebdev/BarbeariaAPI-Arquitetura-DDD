@@ -1,16 +1,20 @@
 package com.barbearia.infrastructure.entity;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.barbearia.domain.enums.StatusAtendimento;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 
@@ -23,12 +27,9 @@ public class AtendimentoEntity {
 	
 	
 	private Instant dataChegada;
-	
-	
 	private Instant dataAtendimento;
-	
-	
 	private Instant terminioAtendimento;
+	private double valorTotal;
 	
 	@Enumerated(EnumType.STRING)
 	private StatusAtendimento statusAtendimento;
@@ -37,16 +38,20 @@ public class AtendimentoEntity {
 	@JoinColumn(name = "cliente_id")
 	private ClienteEntity cliente;
 	
+	@OneToMany(mappedBy = "atendimento" , cascade = CascadeType.ALL , orphanRemoval = true)
+	private List<ItemAtendimentoEntity> item = new ArrayList<>();
+	
 	public AtendimentoEntity() {
 	}
 	
 	public AtendimentoEntity(UUID id, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
-			StatusAtendimento statusAtendimento,ClienteEntity cliente) {
+			double valorTotal,StatusAtendimento statusAtendimento,ClienteEntity cliente) {
 		super();
 		this.id = id;
 		this.dataChegada = dataChegada;
 		this.dataAtendimento = dataAtendimento;
 		this.terminioAtendimento = terminioAtendimento;
+		this.valorTotal=valorTotal;
 		this.statusAtendimento = statusAtendimento;
 		this.cliente=cliente;
 	}
@@ -83,6 +88,14 @@ public class AtendimentoEntity {
 		this.terminioAtendimento = terminioAtendimento;
 	}
 
+	public double getValorTotal() {
+		return valorTotal;
+	}
+
+	public void setValorTotal(double valorTotal) {
+		this.valorTotal = valorTotal;
+	}
+
 	public StatusAtendimento getStatusAtendimento() {
 		return statusAtendimento;
 	}
@@ -99,5 +112,21 @@ public class AtendimentoEntity {
 		this.cliente = cliente;
 	}
 
+	public ClienteEntity getCliente() {
+		return cliente;
+	}
+
+	public void setCliente(ClienteEntity cliente) {
+		this.cliente = cliente;
+	}
+
+	public List<ItemAtendimentoEntity> getItem() {
+		return item;
+	}
+
+	public void setItem(List<ItemAtendimentoEntity> item) {
+		this.item = item;
+	}
+	
 	
 }

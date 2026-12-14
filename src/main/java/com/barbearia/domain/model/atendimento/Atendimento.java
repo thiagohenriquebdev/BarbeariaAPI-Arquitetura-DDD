@@ -15,6 +15,7 @@ public class Atendimento {
 	private Instant dataChegada;
 	private Instant dataAtendimento;
 	private Instant terminioAtendimento;
+	private double valorTotal;
 	
 	private StatusAtendimento statusAtendimento;
 	private ClienteId clienteId;
@@ -22,18 +23,19 @@ public class Atendimento {
 
 	
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
-			StatusAtendimento statusAtendimento) {
+			double valorTotal,StatusAtendimento statusAtendimento) {
 		super();
 		this.id = id;
 		this.clienteId=clienteId;
 		this.dataChegada = dataChegada;
 		this.dataAtendimento = dataAtendimento;
 		this.terminioAtendimento = terminioAtendimento;
+		this.valorTotal=valorTotal;
 		this.statusAtendimento = statusAtendimento;
 	}
 	
 	public Atendimento(ClienteId clienteId) {
-		this(new AtendimentoId(),clienteId,Instant.now(),null,null,StatusAtendimento.AGUARDANDO_FILA);
+		this(new AtendimentoId(),clienteId,Instant.now(),null,null,0,StatusAtendimento.AGUARDANDO_FILA);
 	}
 
 	public AtendimentoId getId() {
@@ -76,6 +78,14 @@ public class Atendimento {
 		this.terminioAtendimento = terminioAtendimento;
 	}
 
+	public double getValorTotal() {
+		return valorTotal;
+	}
+
+	public void setValorTotal(double valorTotal) {
+		this.valorTotal = valorTotal;
+	}
+
 	public StatusAtendimento getStatusAtendimento() {
 		return statusAtendimento;
 	}
@@ -90,7 +100,7 @@ public class Atendimento {
 		if (statusAtendimento !=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO &&
 				statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA) throw new DomainException("So e Possivel Adicionar Produto em Cliente em Andamento ou Na Fila");
 		
-		items.add(new ItemAtendimento(produtoId, quantidade, valor_unitario));	
+		items.add(new ItemAtendimento(produtoId,quantidade,valor_unitario));	
 	}
 	
 	public void iniciarAtendimento() {
@@ -103,7 +113,7 @@ public class Atendimento {
 	public void finalizar() {
 		if (statusAtendimento != StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO) throw new DomainException("So e Possivel Finalizar Atendimento em Andamento");
 		
-		this.statusAtendimento=statusAtendimento.ATENDIMENTO_FINALIZADO;
+		this.statusAtendimento=StatusAtendimento.ATENDIMENTO_FINALIZADO;
 		this.terminioAtendimento=Instant.now();
 				
 	}
@@ -131,5 +141,7 @@ public class Atendimento {
 	public double getTotal() {
 		return items.stream().mapToDouble(ItemAtendimento::getSubTotal).sum();
 	}
+	
+	
 
 }

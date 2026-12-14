@@ -10,7 +10,7 @@ import com.barbearia.domain.model.cliente.Cliente;
 import com.barbearia.domain.model.pagamento.Pagamento;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-public record FinalizarResponse (UUID atendimento,String nomeCliente,	
+public record FinalizarAtendimentoResponse (UUID atendimento,String nomeCliente,	
 
 		@JsonFormat(shape = JsonFormat.Shape.STRING,pattern = "dd/MM/yyyy HH:mm:ss",timezone = "America/Sao_Paulo")		
 		Instant dataChegada,
@@ -21,9 +21,9 @@ public record FinalizarResponse (UUID atendimento,String nomeCliente,
 		StatusPagamento statusPagamento,
 		FormaPagamento formaPagamento){
 			
-	public static FinalizarResponse from(Atendimento atendimento , Pagamento pagamento,Cliente cliente) {
+	public static FinalizarAtendimentoResponse from(Atendimento atendimento , Pagamento pagamento,Cliente cliente) {
 		
-		return new FinalizarResponse(atendimento.getId().id(),
+		return new FinalizarAtendimentoResponse(atendimento.getId().id(),
 				cliente.getNome(),
 				atendimento.getDataChegada(),
 				atendimento.getDataAtendimento(),
