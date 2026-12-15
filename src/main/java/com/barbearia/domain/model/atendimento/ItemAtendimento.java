@@ -13,8 +13,8 @@ public class ItemAtendimento {
 
 	public ItemAtendimento(ItemAtendimentoId id,ProdutoId produtoId, int quantidade, double valor_unitario) {
 		super();
-		if (quantidade < 0 ) throw new DomainException("Quantidade não pode ser null ou menor que 0");
-		if (valor_unitario < 0  ) throw new DomainException("Valor não pode ser null ou menor que 0");
+		if (quantidade <= 0 ) throw new DomainException("Quantidade não pode ser menor ou igual a 0");
+		if (valor_unitario <= 0  ) throw new DomainException("Valor não pode ser menor ou igual a 0");
 		this.id = id;
 		this.produtoId=produtoId;
 		this.quantidade = quantidade;
