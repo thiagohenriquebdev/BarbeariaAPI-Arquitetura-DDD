@@ -21,9 +21,10 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 - **Chamar o próximo:** o primeiro da fila passa para `ATENDIMENTO_EM_ANDAMENTO`, com o horário de início registrado.
 - **Consultar o atendimento atual** e os **cancelados**, **cancelar** quem ainda está na fila e **excluir** atendimentos.
 - **Adicionar produtos ao atendimento** com baixa de estoque validada no domínio.
-- **Finalizar o atendimento** informando a forma de pagamento (`DINHEIRO`, `CARTAO` ou `PIX`).
+- **Finalizar o atendimento** informando a forma de pagamento (`DINHEIRO`, `CARTAO` ou `PIX`): o valor total é somado a partir dos itens consumidos, e o pagamento é registrado como `PAGO`.
+- **Resposta do atendimento com os itens**, o subtotal de cada produto e o valor total.
 - **CRUD completo** de produtos e categorias, e cadastro, consulta e alteração de clientes.
-- **Tratamento global de exceções** com `@RestControllerAdvice`, convertendo cada tipo de erro no status HTTP adequado.
+- **Tratamento global de exceções** com `@RestControllerAdvice`, convertendo cada tipo de erro no status HTTP adequado e devolvendo sempre o mesmo JSON de erro (`dataHora`, `status`, `erro`, `mensagem`, `caminho`).
 
 ---
 
@@ -87,7 +88,7 @@ src/main/java/com/barbearia
 
 | Método | Rota | Descrição |
 |---|---|---|
-| `PUT` | `/atendimento/finalizar` | Finaliza o atendimento em andamento com a forma de pagamento |
+| `POST` | `/atendimento/finalizar` | Finaliza o atendimento em andamento, soma o valor dos itens e registra o pagamento (`201 Created`) |
 
 ### Produtos — `/produto`
 
@@ -144,14 +145,54 @@ src/main/java/com/barbearia
   "nomeCliente": "João",
   "dataChegada": "12/12/2026 14:02:11",
   "inicioAtendimento": "12/12/2026 14:20:45",
-  "terminioAtendimento": null
+  "terminioAtendimento": null,
+  "status": "ATENDIMENTO_EM_ANDAMENTO",
+  "itens": [],
+  "valorTotal": 0.0
 }
 ```
 
-**Finalizar com pagamento** — `PUT /atendimento/finalizar`
+**Consultar o atendimento com os itens** — `GET /atendimento/atual` → `200 OK`
+
+```json
+{
+  "id": "c7e1f0a2-3b4c-4d5e-8f9a-0b1c2d3e4f5a",
+  "nomeCliente": "João",
+  "dataChegada": "12/12/2026 14:02:11",
+  "inicioAtendimento": "12/12/2026 14:20:45",
+  "terminioAtendimento": null,
+  "status": "ATENDIMENTO_EM_ANDAMENTO",
+  "itens": [
+    {
+      "produtoId": "8b1d2c3e-4f5a-6b7c-8d9e-0f1a2b3c4d5e",
+      "quantidade": 2,
+      "valorUnitario": 35.0,
+      "subTotal": 70.0
+    }
+  ],
+  "valorTotal": 70.0
+}
+```
+
+**Finalizar com pagamento** — `POST /atendimento/finalizar`
 
 ```json
 { "formaPagamento": "PIX" }
+```
+
+Resposta → `201 Created`
+
+```json
+{
+  "atendimento": "c7e1f0a2-3b4c-4d5e-8f9a-0b1c2d3e4f5a",
+  "nomeCliente": "João",
+  "dataChegada": "12/12/2026 14:02:11",
+  "inicioAtendimento": "12/12/2026 14:20:45",
+  "terminioAtendimento": "12/12/2026 14:51:03",
+  "statusPagamento": "PAGO",
+  "formaPagamento": "PIX",
+  "valorTotal": 70.0
+}
 ```
 
 > Os IDs e horários acima são apenas exemplos.
@@ -167,6 +208,20 @@ src/main/java/com/barbearia
 | `InfrastructureException` | `404 Not Found` | Falha ao localizar o registro no banco |
 | `DataIntegrityViolationException` | `409 Conflict` | Conflito no banco (ex.: excluir uma categoria que tem produtos) |
 | `Exception` | `500 Internal Server Error` | Erro inesperado (retorna uma mensagem genérica) |
+
+Todos os erros voltam no **mesmo formato JSON** (`ErroResponse`), montado por um único método do `GlobalExceptionHandler`:
+
+```json
+{
+  "dataHora": "16/12/2026 11:53:44",
+  "status": 400,
+  "erro": "Bad Request",
+  "mensagem": "So e Possivel Chamar Cliente que esta na Fila!",
+  "caminho": "/atendimento/chamar-proximo"
+}
+```
+
+Nos erros `409` e `500`, a mensagem é genérica, para não expor detalhes internos do banco ou do servidor.
 
 ---
 
@@ -193,10 +248,11 @@ A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (
 ## 🗺️ Próximos passos
 
 - [x] Mapear o relacionamento `Atendimento` → `ItemAtendimento` (`@OneToMany` / `@ManyToOne`)
-- [ ] Gravar os itens do atendimento ao salvar (necessário para fechar o valor total no pagamento)
+- [x] Gravar os itens do atendimento ao salvar
+- [x] Somar o valor total dos itens na finalização com pagamento
 - [ ] Bean Validation nos requests (`@Valid`, `@NotBlank`, `@Positive`)
-- [ ] Respostas de erro em JSON padronizado (`status`, `mensagem`, `timestamp`)
-- [ ] `201 Created` nos endpoints de cadastro
+- [x] Respostas de erro em JSON padronizado (`ErroResponse`)
+- [ ] `201 Created` nos demais endpoints de cadastro (a finalização já responde `201`)
 - [ ] Testes unitários com JUnit 5 e Mockito
 - [ ] `docker-compose` com o MySQL
 
