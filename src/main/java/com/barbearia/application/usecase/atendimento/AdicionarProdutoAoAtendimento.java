@@ -16,7 +16,7 @@ import com.barbearia.domain.repository.AtendimentoRepository;
 import com.barbearia.domain.repository.ClienteRepository;
 import com.barbearia.domain.repository.ProdutoRepository;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AdicionarProdutoAoAtendimento {

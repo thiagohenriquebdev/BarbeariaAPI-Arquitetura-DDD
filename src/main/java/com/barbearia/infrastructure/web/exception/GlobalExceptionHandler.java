@@ -1,5 +1,7 @@
 package com.barbearia.infrastructure.web.exception;
 
+import java.time.Instant;
+
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,52 +13,53 @@ import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.exception.DomainException;
 import com.barbearia.infrastructure.exception.InfrastructureException;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-	//400 = erro ao mandar requisicao modelo das entidades
-	@ExceptionHandler(DomainException.class)
-	public ResponseEntity<String> domainException(DomainException e) {
-		
-		return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-				.body(e.getMessage());
-	}
-	
-	//404 = erro a aplicar a logica de usecases
-	@ExceptionHandler(ApplicationException.class)
-	public ResponseEntity<String> applicationException(ApplicationException e) {
-		
-		return ResponseEntity.status(HttpStatus.NOT_FOUND)
-				.body(e.getMessage());
-	}
-	
-	// 404 = erro ao mandar uma requisicao DataBase
-	@ExceptionHandler(InfrastructureException.class)
-	public ResponseEntity<String> infrastructureException(InfrastructureException e) {
-		
-		return ResponseEntity.status(HttpStatus.NOT_FOUND)
-				.body(e.getMessage());
-	}
-	
-	// 409 = apagar categoria com produtos , conflito de tabelas 
-	@ExceptionHandler(DataIntegrityViolationException.class)
-	public ResponseEntity<String> dataIntegrityViolationException(DataIntegrityViolationException e) {
-		
-		e.printStackTrace();
-		
-		return ResponseEntity.status(HttpStatus.CONFLICT)
-				.body("Não e Possivel Concluir a Operação");
-	}
-	
-	// 500 = Erro Inesperado
-	@ExceptionHandler(Exception.class)
-	public ResponseEntity<String> exception(Exception e) {
-		
-		e.printStackTrace();
-		
-		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-				.body("Erro interno");
+	private ResponseEntity<ErroResponse> retornaErro(HttpStatus status, String mensagem, HttpServletRequest request) {
+
+		ErroResponse erro = new ErroResponse(Instant.now(), status.value(), status.getReasonPhrase(), mensagem,
+				request.getRequestURI());
+
+		return ResponseEntity.status(status).body(erro);
 	}
 
+	//400 
+	@ExceptionHandler(DomainException.class)
+	public ResponseEntity<ErroResponse> domainException(DomainException e, HttpServletRequest request) {
+		return retornaErro(HttpStatus.BAD_REQUEST, e.getMessage(), request);
+	}
+	
+	// 404
+	@ExceptionHandler(ApplicationException.class)
+	public ResponseEntity<ErroResponse> applicationException(ApplicationException e , HttpServletRequest request) {
+		return retornaErro(HttpStatus.NOT_FOUND,e.getMessage(), request);
+	}
+	//404
+	@ExceptionHandler(InfrastructureException.class)
+	public ResponseEntity<ErroResponse> infrastructureException(InfrastructureException e , HttpServletRequest request) {
+		return retornaErro(HttpStatus.NOT_FOUND,e.getMessage(), request);
+	}
+	
+	//409 
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	public ResponseEntity<ErroResponse> dataIntegrityViolationException (DataIntegrityViolationException e ,
+			HttpServletRequest request) {
+		
+		e.printStackTrace();
+		
+		return retornaErro(HttpStatus.CONFLICT, "Não e possivel concluir a operação .", request);
+	}
+	
+	//500 
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<ErroResponse> exceptionServer(Exception e , HttpServletRequest request) {
+		
+		e.printStackTrace();
+		
+		return retornaErro(HttpStatus.INTERNAL_SERVER_ERROR,"Erro Interno do servidor", request);
+	}
 
 }

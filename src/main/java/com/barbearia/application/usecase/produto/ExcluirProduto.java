@@ -8,7 +8,7 @@ import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.model.produto.ProdutoId;
 import com.barbearia.domain.repository.ProdutoRepository;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ExcluirProduto {

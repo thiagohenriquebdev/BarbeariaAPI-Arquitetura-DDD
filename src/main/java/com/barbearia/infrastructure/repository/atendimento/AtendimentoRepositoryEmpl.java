@@ -10,7 +10,6 @@ import com.barbearia.domain.enums.StatusAtendimento;
 import com.barbearia.domain.model.atendimento.Atendimento;
 import com.barbearia.domain.model.atendimento.AtendimentoId;
 import com.barbearia.domain.model.atendimento.ItemAtendimento;
-import com.barbearia.domain.model.produto.Produto;
 import com.barbearia.domain.repository.AtendimentoRepository;
 import com.barbearia.infrastructure.entity.AtendimentoEntity;
 import com.barbearia.infrastructure.entity.ClienteEntity;

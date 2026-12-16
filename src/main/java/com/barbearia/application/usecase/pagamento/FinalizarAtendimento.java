@@ -13,7 +13,7 @@ import com.barbearia.domain.repository.AtendimentoRepository;
 import com.barbearia.domain.repository.ClienteRepository;
 import com.barbearia.domain.repository.PagamentoRepository;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class FinalizarAtendimento {

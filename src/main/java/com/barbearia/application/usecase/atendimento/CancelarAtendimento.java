@@ -9,7 +9,7 @@ import com.barbearia.domain.model.atendimento.Atendimento;
 import com.barbearia.domain.model.atendimento.AtendimentoId;
 import com.barbearia.domain.repository.AtendimentoRepository;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class CancelarAtendimento {

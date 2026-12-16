@@ -9,7 +9,7 @@ import com.barbearia.domain.model.cliente.Cliente;
 import com.barbearia.domain.repository.AtendimentoRepository;
 import com.barbearia.domain.repository.ClienteRepository;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class CadastrarCliente {
