@@ -1,7 +1,8 @@
 package com.barbearia.infrastructure.web.http;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,9 +22,9 @@ public class PagamentoResource {
 		this.finalizarAtendimento = finalizarAtendimento;
 	}
 	
-	@PutMapping
+	@PostMapping
 	public ResponseEntity<FinalizarAtendimentoResponse> finalizar(@RequestBody PagamentoRequest pagamentoRequest) {
-		return ResponseEntity.ok().body(finalizarAtendimento.finalizar(pagamentoRequest));	
+		return ResponseEntity.status(HttpStatus.CREATED).body(finalizarAtendimento.finalizar(pagamentoRequest));	
 	}
 
 }

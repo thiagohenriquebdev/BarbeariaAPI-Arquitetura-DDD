@@ -7,18 +7,18 @@ public class ItemAtendimento {
 
 	private ItemAtendimentoId id;
 	private int quantidade;
-	private double valor_unitario;
+	private double valorUnitario;
 	
 	private ProdutoId produtoId;
 
-	public ItemAtendimento(ItemAtendimentoId id,ProdutoId produtoId, int quantidade, double valor_unitario) {
+	public ItemAtendimento(ItemAtendimentoId id,ProdutoId produtoId, int quantidade, double valorUnitario) {
 		super();
 		if (quantidade <= 0 ) throw new DomainException("Quantidade não pode ser menor ou igual a 0");
-		if (valor_unitario <= 0  ) throw new DomainException("Valor não pode ser menor ou igual a 0");
+		if (valorUnitario <= 0  ) throw new DomainException("Valor não pode ser menor ou igual a 0");
 		this.id = id;
 		this.produtoId=produtoId;
 		this.quantidade = quantidade;
-		this.valor_unitario = valor_unitario;
+		this.valorUnitario = valorUnitario;
 	}
 	
 	public ItemAtendimento(ProdutoId produtoId,int quantidade,double valor_unitario) {
@@ -33,8 +33,8 @@ public class ItemAtendimento {
 		this.id = id;
 	}
 
-	public void setValor_unitario(double valor_unitario) {
-		this.valor_unitario = valor_unitario;
+	public void setValorUnitario(double valorUnitario) {
+		this.valorUnitario = valorUnitario;
 	}
 
 	public int getQuantidade() {
@@ -45,12 +45,12 @@ public class ItemAtendimento {
 		this.quantidade = quantidade;
 	}
 
-	public double getValor_unitario() {
-		return valor_unitario;
+	public double getValorUnitario() {
+		return valorUnitario;
 	}
 
 	public double getSubTotal() {
-		return valor_unitario * quantidade;
+		return valorUnitario * quantidade;
 	}
 
 	public ProdutoId getProdutoId() {

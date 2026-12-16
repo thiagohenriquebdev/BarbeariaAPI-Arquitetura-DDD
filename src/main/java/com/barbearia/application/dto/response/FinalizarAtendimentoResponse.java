@@ -19,7 +19,8 @@ public record FinalizarAtendimentoResponse (UUID atendimento,String nomeCliente,
 		@JsonFormat(shape = JsonFormat.Shape.STRING,pattern = "dd/MM/yyyy HH:mm:ss",timezone = "America/Sao_Paulo")		
 		Instant terminioAtendimento,
 		StatusPagamento statusPagamento,
-		FormaPagamento formaPagamento){
+		FormaPagamento formaPagamento,
+		double valorTotal){
 			
 	public static FinalizarAtendimentoResponse from(Atendimento atendimento , Pagamento pagamento,Cliente cliente) {
 		
@@ -29,7 +30,8 @@ public record FinalizarAtendimentoResponse (UUID atendimento,String nomeCliente,
 				atendimento.getDataAtendimento(),
 				atendimento.getTerminioAtendimento(),
 				pagamento.getStatusPagamento(),
-				pagamento.getFormaPagamento());
+				pagamento.getFormaPagamento(),
+				pagamento.getValorTotal());
 	}
 
 }

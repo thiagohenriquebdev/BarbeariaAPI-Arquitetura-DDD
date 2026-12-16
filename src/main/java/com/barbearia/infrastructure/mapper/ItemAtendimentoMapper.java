@@ -19,7 +19,7 @@ public class ItemAtendimentoMapper {
 		
 		entity.setId(item.getId().id());
 		entity.setQuantidade(item.getQuantidade());
-		entity.setValor(item.getValor_unitario());
+		entity.setValor(item.getValorUnitario());
 		entity.setAtendimento(atendimento);
 		entity.setProduto(produto);
 

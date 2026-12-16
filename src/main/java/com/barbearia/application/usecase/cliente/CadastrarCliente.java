@@ -30,11 +30,9 @@ public class CadastrarCliente {
 		
 		Atendimento atendimento = atendimentoRepository.salvar(new Atendimento(cliente.getId()));
 		
-		return new AtendimentoResponse(atendimento.getId().id()
-				, cliente.getNome()
-				,atendimento.getDataChegada()
-				,atendimento.getDataAtendimento()
-				,atendimento.getTerminioAtendimento());
+		return AtendimentoResponse.from(atendimento, cliente);
+		
+
 	}
 
 }
