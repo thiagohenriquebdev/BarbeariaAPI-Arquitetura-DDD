@@ -17,7 +17,6 @@ public class BuscarCliente {
 	private final ClienteRepository clienteRepository;
 
 	public BuscarCliente(ClienteRepository clienteRepository) {
-		super();
 		this.clienteRepository = clienteRepository;
 	}
 	

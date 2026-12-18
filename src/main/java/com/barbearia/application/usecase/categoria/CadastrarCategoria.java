@@ -12,8 +12,7 @@ public class CadastrarCategoria {
 	
 	private final CategoriaRepository categoriaRepository;
 
-	public CadastrarCategoria(CategoriaRepository categoriaRepository) {
-		super();
+	public CadastrarCategoria(CategoriaRepository categoriaRepository) {	
 		this.categoriaRepository = categoriaRepository;
 	}
 	

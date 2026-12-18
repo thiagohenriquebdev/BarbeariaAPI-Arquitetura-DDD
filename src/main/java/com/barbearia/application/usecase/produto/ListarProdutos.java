@@ -17,7 +17,6 @@ public class ListarProdutos {
 	private final CategoriaRepository categoriaRepository;
 	
 	public ListarProdutos(ProdutoRepository produtoRepository, CategoriaRepository categoriaRepository) {
-		super();
 		this.produtoRepository = produtoRepository;
 		this.categoriaRepository = categoriaRepository;
 	}
@@ -27,7 +26,7 @@ public class ListarProdutos {
 				.stream()
 				.map(produto -> {
 					Categoria categoria = categoriaRepository.findById(produto.getCategoriaId())
-							.orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
+							.orElseThrow(() -> new ApplicationException("Categoria Não Encontrada"));
 					
 					return ProdutoResponse.from(produto, categoria);
 				})

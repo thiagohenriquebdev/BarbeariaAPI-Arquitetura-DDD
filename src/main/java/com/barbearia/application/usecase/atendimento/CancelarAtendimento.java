@@ -18,7 +18,6 @@ public class CancelarAtendimento {
 	
 
 	public CancelarAtendimento(AtendimentoRepository atendimentoRepository) {
-		super();
 		this.atendimentoRepository = atendimentoRepository;
 	}
 
@@ -26,7 +25,7 @@ public class CancelarAtendimento {
 	public void cancelar (UUID  atendimentoId) {
 		
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
-								.orElseThrow(() -> new ApplicationException("Atendimento não encontrado"));
+								.orElseThrow(() -> new ApplicationException("Atendimento Não Encontrado"));
 
 		atendimento.cancelar();
 		atendimentoRepository.salvar(atendimento);

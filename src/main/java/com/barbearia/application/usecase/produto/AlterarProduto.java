@@ -20,8 +20,7 @@ public class AlterarProduto {
 	private final ProdutoRepository produtoRepository;
 	private final CategoriaRepository categoriaRepository;
 	
-	public AlterarProduto(ProdutoRepository produtoRepository, CategoriaRepository categoriaRepository) {
-		super();
+	public AlterarProduto(ProdutoRepository produtoRepository, CategoriaRepository categoriaRepository) {	
 		this.produtoRepository = produtoRepository;
 		this.categoriaRepository = categoriaRepository;
 	}
@@ -30,10 +29,10 @@ public class AlterarProduto {
 	public ProdutoResponse alterar(UUID id, ProdutoRequest obj) {
 		
 		Produto produto = produtoRepository.findById(new ProdutoId(id))
-				.orElseThrow(() -> new ApplicationException("Produto não encontrado"));
+				.orElseThrow(() -> new ApplicationException("Produto Não Encontrado"));
 		
 		Categoria categoria = categoriaRepository.findById(produto.getCategoriaId())
-				.orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
+				.orElseThrow(() -> new ApplicationException("Categoria Não Encontrada"));
 		
 		//Validar Alteração nome vazia e null , quantidade <0 , valor <=0
 		produto.alterarNome(obj.nome(),obj.quantidade(),obj.valor());

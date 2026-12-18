@@ -46,7 +46,6 @@ public class AtendimentoEntity {
 	
 	public AtendimentoEntity(UUID id, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
 			double valorTotal,StatusAtendimento statusAtendimento,ClienteEntity cliente) {
-		super();
 		this.id = id;
 		this.dataChegada = dataChegada;
 		this.dataAtendimento = dataAtendimento;

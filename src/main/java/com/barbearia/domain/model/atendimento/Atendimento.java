@@ -24,7 +24,6 @@ public class Atendimento {
 	
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
 			double valorTotal,StatusAtendimento statusAtendimento) {
-		super();
 		this.id = id;
 		this.clienteId=clienteId;
 		this.dataChegada = dataChegada;
@@ -94,13 +93,13 @@ public class Atendimento {
 		this.statusAtendimento = statusAtendimento;
 	}
 	
-	public void adicionarProduto(ProdutoId produtoId,int quantidade ,double valor_unitario) {
+	public void adicionarProduto(ProdutoId produtoId,int quantidade ,double valorUnitario) {
 		if (quantidade <= 0) throw new DomainException("Quantidade Tem Que Ser Maior Que 0");
-		if (valor_unitario <= 0) throw new DomainException("Valor Nao Pode Ser Menor Que 0");
+		if (valorUnitario <= 0) throw new DomainException("Valor Deve Ser Maior Que 0");
 		if (statusAtendimento !=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO &&
 				statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA) throw new DomainException("So e Possivel Adicionar Produto em Cliente em Andamento ou Na Fila");
 		
-		items.add(new ItemAtendimento(produtoId,quantidade,valor_unitario));	
+		items.add(new ItemAtendimento(produtoId,quantidade,valorUnitario));	
 	}
 	
 	public void iniciarAtendimento() {

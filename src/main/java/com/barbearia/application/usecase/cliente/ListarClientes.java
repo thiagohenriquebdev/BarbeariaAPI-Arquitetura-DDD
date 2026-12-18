@@ -13,7 +13,6 @@ public class ListarClientes {
 	private final ClienteRepository repository;
 
 	public ListarClientes(ClienteRepository repository) {
-		super();
 		this.repository = repository;
 	}
 	

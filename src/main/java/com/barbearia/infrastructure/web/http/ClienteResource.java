@@ -3,6 +3,7 @@ package com.barbearia.infrastructure.web.http;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,7 +33,7 @@ public class ClienteResource {
 
 	public ClienteResource(CadastrarCliente cadastrarCliente, ListarClientes listarClientes,
 			BuscarCliente buscarCliente, AlterarCliente alterarCliente) {
-		super();
+		
 		this.cadastrarCliente = cadastrarCliente;
 		this.listarClientes = listarClientes;
 		this.buscarCliente = buscarCliente;
@@ -42,24 +43,24 @@ public class ClienteResource {
 	//findAll = Buscar Todos Clientes
 	@GetMapping
 	public ResponseEntity<List<ClienteResponse>> listar() {
-		return ResponseEntity.ok().body(listarClientes.listar());
+		return ResponseEntity.status(HttpStatus.OK).body(listarClientes.listar());
 	}
 	
 	//findById = buscar cliente pelo id
 	@GetMapping ("/{id}")
 	public ResponseEntity<ClienteResponse> buscar(@PathVariable UUID id) {
-		return ResponseEntity.ok().body(buscarCliente.buscar(id));
+		return ResponseEntity.status(HttpStatus.OK).body(buscarCliente.buscar(id));
 	}
 	
 	//salvar = salvar cliente
 	@PostMapping
 	public ResponseEntity<AtendimentoResponse> salvar(@RequestBody ClienteRequest obj) {
-		return ResponseEntity.ok().body(cadastrarCliente.salvar(obj));
+		return ResponseEntity.status(HttpStatus.CREATED).body(cadastrarCliente.salvar(obj));
 	}
 	
 	//alterar = alterar o nome do cliente
 	@PutMapping("/{id}")
 	public ResponseEntity<ClienteResponse> alterar(@PathVariable UUID id , @RequestBody ClienteRequest clienteRequest) {
-		return ResponseEntity.ok().body(alterarCliente.alterar(id,clienteRequest));	
+		return ResponseEntity.status(HttpStatus.OK).body(alterarCliente.alterar(id,clienteRequest));	
 	}
 }

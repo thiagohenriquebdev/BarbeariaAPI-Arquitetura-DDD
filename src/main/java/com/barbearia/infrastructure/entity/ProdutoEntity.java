@@ -27,7 +27,6 @@ public class ProdutoEntity {
 	}
 
 	public ProdutoEntity(UUID id, String nome, double valor, int quantidade, CategoriaEntity categoria) {
-		super();
 		this.id = id;
 		this.nome = nome;
 		this.valor = valor;

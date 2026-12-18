@@ -13,14 +13,11 @@ public class Produto {
 	private CategoriaId categoriaId;
 
 
-	public Produto(String nome, double valor, int quantidade, CategoriaId categoriaId) {
-		
+	public Produto(String nome, double valor, int quantidade, CategoriaId categoriaId) {	
 		this(new ProdutoId(),nome,valor,quantidade,categoriaId);
 	}
 
 	public Produto(ProdutoId id,String nome,double valor , int quantidade,CategoriaId categoriaId) {
-		super();
-		
 		if (nome == null || nome.isBlank()) throw new DomainException("Nome Nao Pode Ser Nullo  ou String Vazia !!!");
 		if (categoriaId == null) throw new DomainException("Categoria e Obrigatorio !!!");
 		if (valor <= 0) throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");

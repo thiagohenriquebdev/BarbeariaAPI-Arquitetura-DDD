@@ -13,7 +13,6 @@ public class ListarCategorias {
 	private final CategoriaRepository categoriaRepository;
 
 	public ListarCategorias(CategoriaRepository categoriaRepository) {
-		super();
 		this.categoriaRepository = categoriaRepository;
 	}
 	

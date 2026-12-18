@@ -3,6 +3,7 @@ package com.barbearia.infrastructure.web.http;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,7 +38,7 @@ public class AtendimentoResource {
 	public AtendimentoResource(ChamarProximoCliente chamarProximoCliente, CancelarAtendimento cancelarAtendimento,
 			ListarAtendimentos listarAtendimentos, AdicionarProdutoAoAtendimento adicionarProdutoAoAtendimento,
 			BuscarAtendimentoAtual buscarAtendimentoAtual, ExcluirAtendimento excluirAtendimento, AtendimentosCancelados atendimentosCancelados) {
-		super();
+		
 		this.chamarProximoCliente = chamarProximoCliente;
 		this.cancelarAtendimento = cancelarAtendimento;
 		this.listarAtendimentos = listarAtendimentos;
@@ -50,31 +51,31 @@ public class AtendimentoResource {
 	//findAll = Buscar Todos Atendimento ativos
 	@GetMapping
 	public ResponseEntity<List<AtendimentoResponse>> listar() {
-		 return ResponseEntity.ok().body(listarAtendimentos.listar());
+		 return ResponseEntity.status(HttpStatus.OK).body(listarAtendimentos.listar());
 	}
 	
 	//Buscar Atendimento Atual (Metodo De Enum == ATENDIMENTO_EM_ANDAMENTO)
 	@GetMapping ("/atual")
 	public ResponseEntity<AtendimentoResponse> buscar() {
-		return ResponseEntity.ok().body(buscarAtendimentoAtual.buscar());
+		return ResponseEntity.status(HttpStatus.OK).body(buscarAtendimentoAtual.buscar());
 	}
 	
 	//Mostrar = Mostrar Todos Clientes Que Foram Embora == enum.CANCELADO
 	@GetMapping("/cancelados")
 	public ResponseEntity <List<AtendimentoResponse>> buscarCancelados() {
-		return ResponseEntity.ok().body(atendimentosCancelados.buscarCancelados());
+		return ResponseEntity.status(HttpStatus.OK).body(atendimentosCancelados.buscarCancelados());
 	}
 	
 	//Chamar Proximo = Chama o proximo na fila (Metodo de Enum ==AGUARDANDO_NA_FILA + Validação de Quem Chegou 1)
 	@PutMapping ("/chamar-proximo")
 	public ResponseEntity<AtendimentoResponse> chamar() {
-		return ResponseEntity.ok().body(chamarProximoCliente.chamar());
+		return ResponseEntity.status(HttpStatus.OK).body(chamarProximoCliente.chamar());
 	}
 	
 	//Adicionar Produto = Adiciona o Produto Ao Atendimento(Faz Validação se o Atendimento e valido)
 	@PutMapping("/{id}/adiciona-produto")
 	public ResponseEntity<AtendimentoResponse> adicionar(@PathVariable UUID id,@RequestBody AdicionarProdutoRequest request) {
-		return ResponseEntity.ok().body(adicionarProdutoAoAtendimento.adicionar(id, request));
+		return ResponseEntity.status(HttpStatus.OK).body(adicionarProdutoAoAtendimento.adicionar(id, request));
 	}
 	
 	//Cancelar = Cancelar Atendimento e deixa salvo o registro do cliente ir embora(Para Verificar Cliente Que Vao Embora)

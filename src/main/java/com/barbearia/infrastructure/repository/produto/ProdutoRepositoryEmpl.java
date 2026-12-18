@@ -24,7 +24,7 @@ public class ProdutoRepositoryEmpl implements ProdutoRepository {
 	
 	public ProdutoRepositoryEmpl(ProdutoJpaRepository jpaRepository, ProdutoMapper mapper,
 			CategoriaJpaRepository categoriaRepository) {
-		super();
+		
 		this.jpaRepository = jpaRepository;
 		this.mapper = mapper;
 		this.categoriaRepository = categoriaRepository;

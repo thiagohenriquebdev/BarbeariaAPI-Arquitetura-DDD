@@ -21,7 +21,7 @@ public class PagamentoRepositoryEmpl implements PagamentoRepository {
 	
 	public PagamentoRepositoryEmpl(PagamentoJpaRepository pagamentoJpaRepository, PagamentoMapper mapper,
 			AtendimentoJpaRepository atendimentoJpaRepository) {
-		super();
+		
 		this.pagamentoJpaRepository = pagamentoJpaRepository;
 		this.mapper = mapper;
 		this.atendimentoJpaRepository = atendimentoJpaRepository;

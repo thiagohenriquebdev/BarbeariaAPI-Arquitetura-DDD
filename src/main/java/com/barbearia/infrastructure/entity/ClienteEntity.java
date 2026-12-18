@@ -26,7 +26,6 @@ public class ClienteEntity {
 	}
 
 	public ClienteEntity(UUID id, String nome, List<AtendimentoEntity> atendimento) {
-		super();
 		this.id = id;
 		this.nome = nome;
 		this.atendimento = atendimento;

@@ -16,7 +16,7 @@ public class AtendimentoMapper {
 	private final ItemAtendimentoMapper mapper;
 	
 	public AtendimentoMapper(ItemAtendimentoMapper mapper) {
-		super();
+		
 		this.mapper = mapper;
 	}
 

@@ -18,8 +18,7 @@ public class AlterarCategoria {
 
 	private final CategoriaRepository categoriaRepository;
 
-	public AlterarCategoria(CategoriaRepository categoriaRepository) {
-		super();
+	public AlterarCategoria(CategoriaRepository categoriaRepository) {	
 		this.categoriaRepository = categoriaRepository;
 	}
 	
@@ -27,7 +26,7 @@ public class AlterarCategoria {
 	public CategoriaResponse alterar(UUID id,CategoriaRequest obj) {
 		
 		 Categoria entity = categoriaRepository
-				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
+				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("Categoria Não Encontrada"));
 		
 		 //regra do dominio = nao aceita nome null e string vazia
 		entity.alterarNome(obj.nome());

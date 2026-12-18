@@ -16,7 +16,6 @@ public class ExcluirProduto {
 	private final ProdutoRepository produtoRepository;
 
 	public ExcluirProduto(ProdutoRepository produtoRepository) {
-		super();
 		this.produtoRepository = produtoRepository;
 	}
 

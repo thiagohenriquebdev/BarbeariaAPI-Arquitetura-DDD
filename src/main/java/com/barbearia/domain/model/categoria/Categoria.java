@@ -11,9 +11,7 @@ public class Categoria {
 	private String nome;
 
 	public Categoria(CategoriaId id,String nome) {
-		
 		if (nome == null) throw new DomainException("Nome E Obrigatorio!!!");
-		
 		this.id = id;
 		this.nome = nome;
 	}

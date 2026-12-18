@@ -17,7 +17,6 @@ public class ListarAtendimentos {
 	private final ClienteRepository clienteRepository;
 
 	public ListarAtendimentos(AtendimentoRepository atendimentoRepository,ClienteRepository clienteRepository) {
-		super();
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository=clienteRepository;
 	}

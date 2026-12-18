@@ -9,9 +9,7 @@ public class Cliente {
 	
 	
 	public Cliente(ClienteId id, String nome) {
-		super();
 		if (nome ==null || nome.isBlank()) throw new DomainException("Nome nao Pode Ser Null e String Vazia");
-		
 		this.id = id;
 		this.nome = nome;
 

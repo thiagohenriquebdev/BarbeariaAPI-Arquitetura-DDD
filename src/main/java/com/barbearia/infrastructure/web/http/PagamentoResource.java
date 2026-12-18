@@ -18,7 +18,7 @@ public class PagamentoResource {
 	private final FinalizarAtendimento finalizarAtendimento;
 
 	public PagamentoResource(FinalizarAtendimento finalizarAtendimento) {
-		super();
+		
 		this.finalizarAtendimento = finalizarAtendimento;
 	}
 	

@@ -18,7 +18,7 @@ public class CategoriaRepositoryEmpl implements CategoriaRepository{
 	private final CategoriaMapper mapper;
 	
 	public CategoriaRepositoryEmpl(CategoriaJpaRepository repository, CategoriaMapper mapper) {
-		super();
+		
 		this.repository = repository;
 		this.mapper = mapper;
 	}

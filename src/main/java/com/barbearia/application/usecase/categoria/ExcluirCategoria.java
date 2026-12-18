@@ -16,8 +16,7 @@ public class ExcluirCategoria {
 	
 	private final CategoriaRepository categoriaRepository;
 
-	public ExcluirCategoria(CategoriaRepository categoriaRepository) {
-		super();
+	public ExcluirCategoria(CategoriaRepository categoriaRepository) {	
 		this.categoriaRepository = categoriaRepository;
 	}
 	

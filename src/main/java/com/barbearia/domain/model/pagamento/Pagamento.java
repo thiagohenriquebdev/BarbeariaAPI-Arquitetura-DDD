@@ -16,7 +16,7 @@ public class Pagamento {
 	private FormaPagamento formaPagamento;
 	public Pagamento(PagamentoId id, AtendimentoId atendimentoId, double valorTotal, StatusPagamento statusPagamento,
 			FormaPagamento formaPagamento) {
-		super();
+		
 		if (valorTotal <= 0) {
 			throw new DomainException("Valor Total Nao Pode Ser Igual ou Menor Que $0.00");
 		}

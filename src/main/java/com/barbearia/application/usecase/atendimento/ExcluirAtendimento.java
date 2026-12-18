@@ -20,8 +20,7 @@ public class ExcluirAtendimento {
 
 	
 	
-	public ExcluirAtendimento(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
-		super();
+	public ExcluirAtendimento(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {	
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
 	}

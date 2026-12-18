@@ -26,8 +26,7 @@ public class AdicionarProdutoAoAtendimento {
 	private final ClienteRepository clienteRepository;
 
 	public AdicionarProdutoAoAtendimento(ProdutoRepository produtoRepository, AtendimentoRepository atendimentoRepository,
-			ClienteRepository clienteRepository) {
-		super();
+			ClienteRepository clienteRepository) {	
 		this.produtoRepository = produtoRepository;
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
@@ -37,10 +36,10 @@ public class AdicionarProdutoAoAtendimento {
 	public AtendimentoResponse adicionar(UUID atendimentoId, AdicionarProdutoRequest request) {
 
 		Atendimento atendimento = atendimentoRepository.findById(new AtendimentoId(atendimentoId))
-				.orElseThrow(() -> new ApplicationException("Atendimento não encontrado"));
+				.orElseThrow(() -> new ApplicationException("Atendimento Não Encontrado"));
 
 		Produto produto = produtoRepository.findById(new ProdutoId(request.produtoId()))
-				.orElseThrow(() -> new ApplicationException("Produto não encontrado"));
+				.orElseThrow(() -> new ApplicationException("Produto Não Encontrado"));
 
 		atendimento.adicionarProduto(produto.getId(), request.quantidade(), produto.getValor());
 		
@@ -51,7 +50,7 @@ public class AdicionarProdutoAoAtendimento {
 		Atendimento salvo = atendimentoRepository.salvar(atendimento);
 
 		Cliente cliente = clienteRepository.findById(salvo.getClienteId())
-				.orElseThrow(() -> new ApplicationException("Cliente não encontrado"));
+				.orElseThrow(() -> new ApplicationException("Cliente Não Encontrado"));
 
 		return AtendimentoResponse.from(salvo, cliente);
 	}

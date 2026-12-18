@@ -16,14 +16,13 @@ public class BuscarCategoria {
 	private final CategoriaRepository categoriaRepository;
 
 	public BuscarCategoria(CategoriaRepository categoriaRepository) {
-		super();
 		this.categoriaRepository = categoriaRepository;
 	}
 	
 	public CategoriaResponse buscar(UUID id) {
 		
 		 Categoria categoria =categoriaRepository
-				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("Categoria não encontrada"));
+				 .findById(new CategoriaId(id)).orElseThrow(() -> new ApplicationException("Categoria Não Encontrada"));
 		 
 		 return CategoriaResponse.from(categoria);
 	}

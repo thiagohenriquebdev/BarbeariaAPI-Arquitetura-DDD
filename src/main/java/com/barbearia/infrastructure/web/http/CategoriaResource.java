@@ -3,6 +3,7 @@ package com.barbearia.infrastructure.web.http;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,7 +34,7 @@ public class CategoriaResource {
 
 	public CategoriaResource(ListarCategorias listarCategorias, CadastrarCategoria cadastrarCategoria,
 			BuscarCategoria buscarCategoria, ExcluirCategoria excluirCategoria, AlterarCategoria alterarCategoria) {
-		super();
+		
 		this.listarCategorias = listarCategorias;
 		this.cadastrarCategoria = cadastrarCategoria;
 		this.buscarCategoria = buscarCategoria;
@@ -44,20 +45,20 @@ public class CategoriaResource {
 	//findAll = Mostrar todas Categorias 
 	@GetMapping
 	public ResponseEntity<List<CategoriaResponse>> listar() {
-		return ResponseEntity.ok().body(listarCategorias.listar());
+		return ResponseEntity.status(HttpStatus.OK).body(listarCategorias.listar());
 	}
 	
 	//findById = Mostrar Categoria por id
 	@GetMapping("/{id}")
 	public ResponseEntity<CategoriaResponse> buscar(@PathVariable UUID id) {
-		return ResponseEntity.ok().body(buscarCategoria.buscar(id));
+		return ResponseEntity.status(HttpStatus.OK).body(buscarCategoria.buscar(id));
 	}
 	
 	// salvar = salvar Categoria
 	@PostMapping
 	public ResponseEntity<CategoriaResponse> salvar(@RequestBody CategoriaRequest obj) {
 	
-		return ResponseEntity.ok().body(cadastrarCategoria.salvar(obj));
+		return ResponseEntity.status(HttpStatus.CREATED).body(cadastrarCategoria.salvar(obj));
 	}
 	
 	// alterar = alterar Categoria 
@@ -65,7 +66,7 @@ public class CategoriaResource {
 	public ResponseEntity<CategoriaResponse> alterar(@PathVariable UUID id,@RequestBody CategoriaRequest obj) {
 		
 		
-		return ResponseEntity.ok().body(alterarCategoria.alterar(id,obj));
+		return ResponseEntity.status(HttpStatus.OK).body(alterarCategoria.alterar(id,obj));
 	}
 	
 	//deletar = deletar categoria

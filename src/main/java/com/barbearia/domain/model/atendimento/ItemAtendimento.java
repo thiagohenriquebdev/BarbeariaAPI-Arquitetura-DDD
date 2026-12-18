@@ -12,7 +12,6 @@ public class ItemAtendimento {
 	private ProdutoId produtoId;
 
 	public ItemAtendimento(ItemAtendimentoId id,ProdutoId produtoId, int quantidade, double valorUnitario) {
-		super();
 		if (quantidade <= 0 ) throw new DomainException("Quantidade não pode ser menor ou igual a 0");
 		if (valorUnitario <= 0  ) throw new DomainException("Valor não pode ser menor ou igual a 0");
 		this.id = id;

@@ -18,8 +18,7 @@ public class AlterarCliente {
 
 	private final ClienteRepository clienteRepository;
 
-	public AlterarCliente(ClienteRepository clienteRepository) {
-		super();
+	public AlterarCliente(ClienteRepository clienteRepository) {	
 		this.clienteRepository = clienteRepository;
 	}
 	

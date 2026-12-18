@@ -24,7 +24,6 @@ public class FinalizarAtendimento {
 
 	public FinalizarAtendimento(PagamentoRepository pagamentoRepository, AtendimentoRepository atendimentoRepository,
 			ClienteRepository clienteRepository) {
-		super();
 		this.pagamentoRepository = pagamentoRepository;
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
@@ -35,7 +34,7 @@ public class FinalizarAtendimento {
 		
 		Atendimento atendimento=atendimentoRepository
 				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO)
-				.orElseThrow(() -> new ApplicationException("Nenhum Cliente EM Atendimento"));
+				.orElseThrow(() -> new ApplicationException("Nenhum Cliente em Atendimento"));
 		
 		Cliente cliente = clienteRepository.findById(atendimento.getClienteId())
 				.orElseThrow(() -> new ApplicationException("Cliente Não Encontrado"));

@@ -17,8 +17,7 @@ public class AtendimentosCancelados {
 	private final AtendimentoRepository atendimentoRepository;
 	private final ClienteRepository clienteRepository;
 	
-	public AtendimentosCancelados(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
-		super();
+	public AtendimentosCancelados(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {	
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
 	}

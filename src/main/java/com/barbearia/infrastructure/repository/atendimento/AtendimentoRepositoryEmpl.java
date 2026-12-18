@@ -34,7 +34,7 @@ public class AtendimentoRepositoryEmpl implements AtendimentoRepository {
 	public AtendimentoRepositoryEmpl(AtendimentoMapper atendimentoMapper,
 			AtendimentoJpaRepository atendimentoJpaRepository, ClienteJpaRepository clienteJpaRepository,
 			ProdutoJpaRepository produtoJpaRepository, ItemAtendimentoMapper itemAtendimentoMapperr) {
-		super();
+		
 		this.atendimentoMapper = atendimentoMapper;
 		this.atendimentoJpaRepository = atendimentoJpaRepository;
 		this.clienteJpaRepository = clienteJpaRepository;

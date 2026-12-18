@@ -25,7 +25,6 @@ public class CategoriaEntity {
 	}
 
 	public CategoriaEntity(UUID id, String nome, List<ProdutoEntity> produto) {
-		super();
 		this.id = id;
 		this.nome = nome;
 		this.produto = produto;

@@ -18,7 +18,7 @@ public class ClienteRepositoryEmpl implements ClienteRepository {
 	private final ClienteMapper clienteMapper;
 
 	public ClienteRepositoryEmpl(ClienteJpaRepository clienteRepository, ClienteMapper clienteMapper) {
-		super();
+		
 		this.clienteRepository = clienteRepository;
 		this.clienteMapper = clienteMapper;
 	}

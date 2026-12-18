@@ -17,7 +17,6 @@ public class BuscarAtendimentoAtual {
 	private final ClienteRepository clienteRepository;
 
 	public BuscarAtendimentoAtual(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
-		super();
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
 	}
@@ -29,7 +28,7 @@ public class BuscarAtendimentoAtual {
 				.orElseThrow(() -> new ApplicationException("Nenhum Cliente em Atendimento"));
 		
 		Cliente cliente = clienteRepository.findById(atendimento.getClienteId())
-				.orElseThrow(() -> new ApplicationException("Cliente não encontrado"));
+				.orElseThrow(() -> new ApplicationException("Cliente Não Encontrado"));
 		
 		return AtendimentoResponse.from(atendimento, cliente);
 	}

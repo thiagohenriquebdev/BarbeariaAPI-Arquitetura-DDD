@@ -20,7 +20,6 @@ public class ChamarProximoCliente {
 	private final ClienteRepository clienteRepository;
 	
 	public ChamarProximoCliente(AtendimentoRepository atendimentoRepository, ClienteRepository clienteRepository) {
-		super();
 		this.atendimentoRepository = atendimentoRepository;
 		this.clienteRepository = clienteRepository;
 	}
@@ -31,12 +30,12 @@ public class ChamarProximoCliente {
 		
 		Atendimento atendimento=atendimentoRepository
 				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.AGUARDANDO_FILA)
-				.orElseThrow(() -> new ApplicationException ("Nenhum cliente na fila"));				
+				.orElseThrow(() -> new ApplicationException ("Nenhum Cliente na Fila"));				
 		
 		atendimento.iniciarAtendimento();	
 				
 		Cliente cliente = clienteRepository.findById(atendimento.getClienteId())
-				.orElseThrow(() -> new ApplicationException("Cliente não encontrado")); 
+				.orElseThrow(() -> new ApplicationException("Cliente Não Encontrado")); 
 		
 		 Atendimento entidade =atendimentoRepository.salvar(atendimento);
 		 		

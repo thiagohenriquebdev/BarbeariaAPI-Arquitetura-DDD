@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 import com.barbearia.application.dto.request.ProdutoRequest;
 import com.barbearia.application.dto.response.ProdutoResponse;
-import com.barbearia.domain.exception.DomainException;
+import com.barbearia.application.exception.ApplicationException;
 import com.barbearia.domain.model.categoria.Categoria;
 import com.barbearia.domain.model.categoria.CategoriaId;
 import com.barbearia.domain.model.produto.Produto;
@@ -19,7 +19,6 @@ public class CadastrarProduto {
 	private final CategoriaRepository categoriaRepository;
 
 	public CadastrarProduto(ProdutoRepository produtoRepository,CategoriaRepository categoriaRepository) {
-		super();
 		this.produtoRepository = produtoRepository;
 		this.categoriaRepository=categoriaRepository;
 	}
@@ -33,7 +32,7 @@ public class CadastrarProduto {
 				new CategoriaId(obj.categoriaId()));			
 		
 		Categoria categoria = categoriaRepository
-				.findById(produto.getCategoriaId()).orElseThrow(() -> new DomainException("Categoria Null"));
+				.findById(produto.getCategoriaId()).orElseThrow(() -> new ApplicationException("Categoria Não Encontrado"));
 		
 		produtoRepository.salvar(produto);
 		

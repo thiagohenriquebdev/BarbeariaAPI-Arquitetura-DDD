@@ -3,6 +3,7 @@ package com.barbearia.infrastructure.web.http;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,7 +35,7 @@ public class ProdutoResource {
 
 	public ProdutoResource(ListarProdutos listarProdutos, BuscarProduto buscarProduto,
 			CadastrarProduto cadastrarProduto, AlterarProduto alterarProduto, ExcluirProduto excluirProduto) {
-		super();
+		
 		this.listarProdutos = listarProdutos;
 		this.buscarProduto = buscarProduto;
 		this.cadastrarProduto = cadastrarProduto;
@@ -46,25 +47,25 @@ public class ProdutoResource {
 	@GetMapping
 	public ResponseEntity<List<ProdutoResponse>> listar() {
 		
-		return ResponseEntity.ok().body(listarProdutos.listar());
+		return ResponseEntity.status(HttpStatus.OK).body(listarProdutos.listar());
 	}
 	
 	//findById = buscar pelo id
 	@GetMapping ("/{id}")
 	public ResponseEntity<ProdutoResponse> buscar(@PathVariable UUID id) {
-		return ResponseEntity.ok().body(buscarProduto.buscar(id));
+		return ResponseEntity.status(HttpStatus.OK).body(buscarProduto.buscar(id));
 	}
 	
 	//salvar = salvar o produto
 	@PostMapping
 	public ResponseEntity<ProdutoResponse> salvar(@RequestBody ProdutoRequest obj) {	
-		return ResponseEntity.ok().body(cadastrarProduto.salvar(obj));	
+		return ResponseEntity.status(HttpStatus.CREATED).body(cadastrarProduto.salvar(obj));	
 	}
 	
 	//alterar = alterar o produto 
 	@PutMapping ("/{id}")
 	public ResponseEntity<ProdutoResponse> alterar(@PathVariable UUID id ,@RequestBody ProdutoRequest obj) {	
-		return ResponseEntity.ok().body(alterarProduto.alterar(id, obj));
+		return ResponseEntity.status(HttpStatus.OK).body(alterarProduto.alterar(id, obj));
 	}
 	
 	//deletar = deletar o produto

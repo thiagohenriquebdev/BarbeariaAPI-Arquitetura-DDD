@@ -31,7 +31,6 @@ public class ItemAtendimentoEntity {
 
 	public ItemAtendimentoEntity(UUID id, int quantidade, double valor, AtendimentoEntity atendimento,
 			ProdutoEntity produto) {
-		super();
 		this.id = id;
 		this.quantidade = quantidade;
 		this.valor = valor;

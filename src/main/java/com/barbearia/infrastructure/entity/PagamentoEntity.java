@@ -35,7 +35,6 @@ public class PagamentoEntity {
 
 	public PagamentoEntity(UUID id, AtendimentoEntity atendimento, double valorTotal, StatusPagamento statusPagamento,
 			FormaPagamento formaPagamento) {
-		super();
 		this.id = id;
 		this.atendimento = atendimento;
 		this.valorTotal = valorTotal;

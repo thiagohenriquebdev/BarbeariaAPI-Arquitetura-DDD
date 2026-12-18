@@ -19,7 +19,6 @@ public class BuscarProduto {
 	private final CategoriaRepository categoriaRepository;
 
 	public BuscarProduto(ProdutoRepository produtoRepository,CategoriaRepository categoriaRepository) {
-		super();
 		this.produtoRepository = produtoRepository;
 		this.categoriaRepository=categoriaRepository;
 	}
@@ -28,10 +27,10 @@ public class BuscarProduto {
 	public ProdutoResponse buscar(UUID id) {
 		
 		Produto produto = produtoRepository
-				.findById(new ProdutoId(id)).orElseThrow(() -> new ApplicationException("Produto não encontrado"));
+				.findById(new ProdutoId(id)).orElseThrow(() -> new ApplicationException("Produto Não Encontrado"));
 		
 		Categoria categoria = categoriaRepository
-				.findById(produto.getCategoriaId()).orElseThrow(() ->  new ApplicationException("Categoria não encontrada"));
+				.findById(produto.getCategoriaId()).orElseThrow(() ->  new ApplicationException("Categoria Não Encontrada"));
 		
 		return ProdutoResponse.from(produto, categoria);
 	}

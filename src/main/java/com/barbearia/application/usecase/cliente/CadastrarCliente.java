@@ -18,7 +18,6 @@ public class CadastrarCliente {
 	private final AtendimentoRepository atendimentoRepository;
 
 	public CadastrarCliente(ClienteRepository clienteRepository,AtendimentoRepository atendimentoRepository) {
-		super();
 		this.clienteRepository = clienteRepository;
 		this.atendimentoRepository=atendimentoRepository;
 	}
