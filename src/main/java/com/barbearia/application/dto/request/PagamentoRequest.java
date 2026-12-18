@@ -2,6 +2,11 @@ package com.barbearia.application.dto.request;
 
 import com.barbearia.domain.enums.FormaPagamento;
 
-public record PagamentoRequest (FormaPagamento formaPagamento){
+import jakarta.validation.constraints.NotNull;
+
+public record PagamentoRequest (
+		
+		@NotNull (message = "Forma De Pagamento é Obrigatorio")
+		FormaPagamento formaPagamento){
 
 }

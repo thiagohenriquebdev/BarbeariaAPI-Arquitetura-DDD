@@ -22,6 +22,8 @@ import com.barbearia.application.usecase.produto.CadastrarProduto;
 import com.barbearia.application.usecase.produto.ExcluirProduto;
 import com.barbearia.application.usecase.produto.ListarProdutos;
 
+import jakarta.validation.Valid;
+
 
 @RestController
 @RequestMapping ("/produto")
@@ -58,13 +60,13 @@ public class ProdutoResource {
 	
 	//salvar = salvar o produto
 	@PostMapping
-	public ResponseEntity<ProdutoResponse> salvar(@RequestBody ProdutoRequest obj) {	
+	public ResponseEntity<ProdutoResponse> salvar(@Valid @RequestBody ProdutoRequest obj) {	
 		return ResponseEntity.status(HttpStatus.CREATED).body(cadastrarProduto.salvar(obj));	
 	}
 	
 	//alterar = alterar o produto 
 	@PutMapping ("/{id}")
-	public ResponseEntity<ProdutoResponse> alterar(@PathVariable UUID id ,@RequestBody ProdutoRequest obj) {	
+	public ResponseEntity<ProdutoResponse> alterar(@PathVariable UUID id ,@Valid @RequestBody ProdutoRequest obj) {	
 		return ResponseEntity.status(HttpStatus.OK).body(alterarProduto.alterar(id, obj));
 	}
 	

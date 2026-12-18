@@ -1,12 +1,19 @@
 package com.barbearia.infrastructure.web.exception;
 
+	
 import java.time.Instant;
+import java.util.stream.Collectors;
 
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.ServletWebRequest;
+import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.barbearia.application.exception.ApplicationException;
@@ -18,6 +25,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
+	
 	private ResponseEntity<ErroResponse> retornaErro(HttpStatus status, String mensagem, HttpServletRequest request) {
 
 		ErroResponse erro = new ErroResponse(Instant.now(), status.value(), status.getReasonPhrase(), mensagem,
@@ -60,6 +68,31 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		e.printStackTrace();
 		
 		return retornaErro(HttpStatus.INTERNAL_SERVER_ERROR,"Erro Interno do servidor", request);
+	}
+	
+	//400
+	@Override
+	protected ResponseEntity<Object> 
+	handleMethodArgumentNotValid(MethodArgumentNotValidException e, HttpHeaders headers ,
+			HttpStatusCode status , WebRequest request) {
+		
+		
+		//formato do mensagem
+		String mensagem =e.getBindingResult().getFieldErrors().stream()
+				.map(error -> error.getField() + ": " + error.getDefaultMessage())
+				.collect(Collectors.joining("; "));
+		
+		//mostrar o caminho
+		String caminho = ((ServletWebRequest) request).getRequest().getRequestURI();
+		
+		//corpo do erro
+		ErroResponse erro = new ErroResponse(Instant.now(),
+				HttpStatus.BAD_REQUEST.value(),
+				HttpStatus.BAD_REQUEST.getReasonPhrase(),
+				mensagem,
+				caminho);
+		
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
 	}
 
 }

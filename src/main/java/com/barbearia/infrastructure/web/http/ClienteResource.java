@@ -21,6 +21,8 @@ import com.barbearia.application.usecase.cliente.BuscarCliente;
 import com.barbearia.application.usecase.cliente.CadastrarCliente;
 import com.barbearia.application.usecase.cliente.ListarClientes;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping ("/cliente")
 public class ClienteResource {
@@ -54,13 +56,13 @@ public class ClienteResource {
 	
 	//salvar = salvar cliente
 	@PostMapping
-	public ResponseEntity<AtendimentoResponse> salvar(@RequestBody ClienteRequest obj) {
+	public ResponseEntity<AtendimentoResponse> salvar(@Valid @RequestBody ClienteRequest obj) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(cadastrarCliente.salvar(obj));
 	}
 	
 	//alterar = alterar o nome do cliente
 	@PutMapping("/{id}")
-	public ResponseEntity<ClienteResponse> alterar(@PathVariable UUID id , @RequestBody ClienteRequest clienteRequest) {
+	public ResponseEntity<ClienteResponse> alterar(@PathVariable UUID id ,@Valid @RequestBody ClienteRequest clienteRequest) {
 		return ResponseEntity.status(HttpStatus.OK).body(alterarCliente.alterar(id,clienteRequest));	
 	}
 }

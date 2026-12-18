@@ -23,6 +23,8 @@ import com.barbearia.application.usecase.atendimento.ChamarProximoCliente;
 import com.barbearia.application.usecase.atendimento.ExcluirAtendimento;
 import com.barbearia.application.usecase.atendimento.ListarAtendimentos;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping ("/atendimento")
 public class AtendimentoResource {
@@ -74,7 +76,7 @@ public class AtendimentoResource {
 	
 	//Adicionar Produto = Adiciona o Produto Ao Atendimento(Faz Validação se o Atendimento e valido)
 	@PutMapping("/{id}/adiciona-produto")
-	public ResponseEntity<AtendimentoResponse> adicionar(@PathVariable UUID id,@RequestBody AdicionarProdutoRequest request) {
+	public ResponseEntity<AtendimentoResponse> adicionar(@PathVariable UUID id,@Valid @RequestBody AdicionarProdutoRequest request) {
 		return ResponseEntity.status(HttpStatus.OK).body(adicionarProdutoAoAtendimento.adicionar(id, request));
 	}
 	

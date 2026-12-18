@@ -1,5 +1,10 @@
 package com.barbearia.application.dto.request;
 
-public record ClienteRequest(String nome) {
+import jakarta.validation.constraints.NotBlank;
+
+public record ClienteRequest(
+		
+		@NotBlank (message = "Nome é Obrigatorio.")
+		String nome) {
 
 }

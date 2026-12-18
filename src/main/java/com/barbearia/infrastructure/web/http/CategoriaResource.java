@@ -22,6 +22,8 @@ import com.barbearia.application.usecase.categoria.CadastrarCategoria;
 import com.barbearia.application.usecase.categoria.ExcluirCategoria;
 import com.barbearia.application.usecase.categoria.ListarCategorias;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping ("/categoria")
 public class CategoriaResource {
@@ -56,14 +58,14 @@ public class CategoriaResource {
 	
 	// salvar = salvar Categoria
 	@PostMapping
-	public ResponseEntity<CategoriaResponse> salvar(@RequestBody CategoriaRequest obj) {
+	public ResponseEntity<CategoriaResponse> salvar(@Valid @RequestBody CategoriaRequest obj) {
 	
 		return ResponseEntity.status(HttpStatus.CREATED).body(cadastrarCategoria.salvar(obj));
 	}
 	
 	// alterar = alterar Categoria 
 	@PutMapping ("/{id}")
-	public ResponseEntity<CategoriaResponse> alterar(@PathVariable UUID id,@RequestBody CategoriaRequest obj) {
+	public ResponseEntity<CategoriaResponse> alterar(@PathVariable UUID id,@Valid @RequestBody CategoriaRequest obj) {
 		
 		
 		return ResponseEntity.status(HttpStatus.OK).body(alterarCategoria.alterar(id,obj));
