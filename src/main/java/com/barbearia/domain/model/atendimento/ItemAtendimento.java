@@ -20,8 +20,8 @@ public class ItemAtendimento {
 		this.valorUnitario = valorUnitario;
 	}
 	
-	public ItemAtendimento(ProdutoId produtoId,int quantidade,double valor_unitario) {
-		this(new ItemAtendimentoId(),produtoId,quantidade,valor_unitario);
+	public ItemAtendimento(ProdutoId produtoId,int quantidade,double valorUnitario) {
+		this(new ItemAtendimentoId(),produtoId,quantidade,valorUnitario);
 	}
 
 	public ItemAtendimentoId getId() {
@@ -59,5 +59,7 @@ public class ItemAtendimento {
 	public void setProdutoId(ProdutoId produtoId) {
 		this.produtoId = produtoId;
 	}
+	
+
 	
 }

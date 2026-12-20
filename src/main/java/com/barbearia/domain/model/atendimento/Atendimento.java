@@ -93,6 +93,15 @@ public class Atendimento {
 		this.statusAtendimento = statusAtendimento;
 	}
 	
+	//Iniciar Atendimento
+	public void iniciarAtendimento() {
+		if (statusAtendimento != StatusAtendimento.AGUARDANDO_FILA)	throw new DomainException("So e Possivel Chamar Cliente que esta na Fila!");
+		
+		this.statusAtendimento=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO;
+		this.dataAtendimento=Instant.now();
+	}
+	
+	//Adicionar Produto Ao Atendimento
 	public void adicionarProduto(ProdutoId produtoId,int quantidade ,double valorUnitario) {
 		if (quantidade <= 0) throw new DomainException("Quantidade Tem Que Ser Maior Que 0");
 		if (valorUnitario <= 0) throw new DomainException("Valor Deve Ser Maior Que 0");
@@ -102,13 +111,25 @@ public class Atendimento {
 		items.add(new ItemAtendimento(produtoId,quantidade,valorUnitario));	
 	}
 	
-	public void iniciarAtendimento() {
-		if (statusAtendimento != StatusAtendimento.AGUARDANDO_FILA)	throw new DomainException("So e Possivel Chamar Cliente que esta na Fila!");
+	//Remover Produto Do Atendimento
+	public  ItemAtendimento removerItem(ItemAtendimentoId id) {
 		
-		this.statusAtendimento=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO;
-		this.dataAtendimento=Instant.now();
+		if (statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA &&
+				statusAtendimento != StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO) {
+			throw new DomainException("So e Possivel Remover Um Produto de um Atendimente em Andamento ou na fila !");
+		}
+		
+		ItemAtendimento item =items.stream()
+				.filter(i ->i.getId().equals(id))
+				.findFirst()
+				.orElseThrow(() -> new DomainException("Produto Não Encontrado"));
+		
+		items.remove(item);
+		return item;
+		
 	}
-	
+
+	//finalizar o Atendimento
 	public void finalizar() {
 		if (statusAtendimento != StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO) throw new DomainException("So e Possivel Finalizar Atendimento em Andamento");
 		
@@ -117,6 +138,7 @@ public class Atendimento {
 				
 	}
 	
+	//Cancelar (Cliente Foi Embora)
 	public void cancelar() {
 		
 		if(statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) throw new  DomainException("So Pode Cancelar quem esta na fila");
@@ -125,6 +147,7 @@ public class Atendimento {
 		this.statusAtendimento=StatusAtendimento.CANCELADO;
 	}
 	
+	//Excluir Atendimento (Adicionou um cliente errado e Quer Apagar)
 	public void excluirAtendimento() {
 		if (!items.isEmpty()) throw new DomainException("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.");
 	}

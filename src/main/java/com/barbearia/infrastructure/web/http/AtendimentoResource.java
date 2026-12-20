@@ -22,6 +22,7 @@ import com.barbearia.application.usecase.atendimento.CancelarAtendimento;
 import com.barbearia.application.usecase.atendimento.ChamarProximoCliente;
 import com.barbearia.application.usecase.atendimento.ExcluirAtendimento;
 import com.barbearia.application.usecase.atendimento.ListarAtendimentos;
+import com.barbearia.application.usecase.atendimento.RemoverProdutoAtendimento;
 
 import jakarta.validation.Valid;
 
@@ -36,18 +37,26 @@ public class AtendimentoResource {
 	private final AdicionarProdutoAoAtendimento adicionarProdutoAoAtendimento;
 	private final BuscarAtendimentoAtual buscarAtendimentoAtual;
 	private final ExcluirAtendimento excluirAtendimento;
+	private final RemoverProdutoAtendimento removerProdutoAtendimento;
+	
+	public AtendimentoResource(
+			AtendimentosCancelados atendimentosCancelados,
+			ChamarProximoCliente chamarProximoCliente,
+			CancelarAtendimento cancelarAtendimento,
+			ListarAtendimentos listarAtendimentos,
+			AdicionarProdutoAoAtendimento adicionarProdutoAoAtendimento,
+			BuscarAtendimentoAtual buscarAtendimentoAtual,
+			ExcluirAtendimento excluirAtendimento,
+			RemoverProdutoAtendimento removerProdutoAtendimento) {
 
-	public AtendimentoResource(ChamarProximoCliente chamarProximoCliente, CancelarAtendimento cancelarAtendimento,
-			ListarAtendimentos listarAtendimentos, AdicionarProdutoAoAtendimento adicionarProdutoAoAtendimento,
-			BuscarAtendimentoAtual buscarAtendimentoAtual, ExcluirAtendimento excluirAtendimento, AtendimentosCancelados atendimentosCancelados) {
-		
+		this.atendimentosCancelados = atendimentosCancelados;
 		this.chamarProximoCliente = chamarProximoCliente;
 		this.cancelarAtendimento = cancelarAtendimento;
 		this.listarAtendimentos = listarAtendimentos;
 		this.adicionarProdutoAoAtendimento = adicionarProdutoAoAtendimento;
 		this.buscarAtendimentoAtual = buscarAtendimentoAtual;
 		this.excluirAtendimento = excluirAtendimento;
-		this.atendimentosCancelados = atendimentosCancelados;
+		this.removerProdutoAtendimento = removerProdutoAtendimento;
 	}
 
 	//findAll = Buscar Todos Atendimento ativos
@@ -78,6 +87,12 @@ public class AtendimentoResource {
 	@PutMapping("/{id}/adiciona-produto")
 	public ResponseEntity<AtendimentoResponse> adicionar(@PathVariable UUID id,@Valid @RequestBody AdicionarProdutoRequest request) {
 		return ResponseEntity.status(HttpStatus.OK).body(adicionarProdutoAoAtendimento.adicionar(id, request));
+	}
+	
+	//Remove Produto ligado ao Atendimento  = Remove o Produto ligado ao Atendimento(Faz Validação se o Atendimento e valido)
+	@DeleteMapping("/{id}/item/{itemId}")
+	public ResponseEntity<AtendimentoResponse> removerProduto(@PathVariable UUID id ,@PathVariable UUID itemId) {
+		return ResponseEntity.status(HttpStatus.OK).body(removerProdutoAtendimento.removerProduto(id, itemId));
 	}
 	
 	//Cancelar = Cancelar Atendimento e deixa salvo o registro do cliente ir embora(Para Verificar Cliente Que Vao Embora)

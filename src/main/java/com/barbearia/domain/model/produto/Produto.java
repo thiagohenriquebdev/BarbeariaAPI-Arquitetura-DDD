@@ -78,6 +78,12 @@ public class Produto {
 		this.quantidade-=quantidade;
 	}
 	
+	public void voltarParaEstoque(int quantidade) {
+		if (quantidade <= 0 ) throw new  DomainException("Quantidade tem que ser maior que 0 !");
+	
+		this.quantidade+=quantidade;
+	}
+	
 	public void alterarNome(String nome , int quantidade , double valor) {
 		
 		if (nome == null || nome.isBlank()) throw new DomainException("Nome Nao Pode Ser Nullo  ou String Vazia !!!");
