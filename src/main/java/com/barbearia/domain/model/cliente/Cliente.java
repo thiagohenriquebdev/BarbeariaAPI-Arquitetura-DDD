@@ -9,7 +9,7 @@ public class Cliente {
 	
 	
 	public Cliente(ClienteId id, String nome) {
-		if (nome ==null || nome.isBlank()) throw new DomainException("Nome nao Pode Ser Null e String Vazia");
+		if (nome ==null || nome.isBlank()) throw new DomainException("Nome Não Pode Ser Null e String Vazia");
 		this.id = id;
 		this.nome = nome;
 
@@ -37,7 +37,7 @@ public class Cliente {
 	
 	public void alterarNome(String nome) {
 		
-		if (nome ==null || nome.isBlank()) throw new DomainException("Nome nao Pode Ser Null e String Vazia");
+		if (nome ==null || nome.isBlank()) throw new DomainException("Não Pode Alterar Nome Com Nome Null");
 		
 		this.nome=nome;
 	}

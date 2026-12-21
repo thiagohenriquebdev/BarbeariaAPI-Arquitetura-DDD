@@ -18,10 +18,10 @@ public class Produto {
 	}
 
 	public Produto(ProdutoId id,String nome,double valor , int quantidade,CategoriaId categoriaId) {
-		if (nome == null || nome.isBlank()) throw new DomainException("Nome Nao Pode Ser Nullo  ou String Vazia !!!");
-		if (categoriaId == null) throw new DomainException("Categoria e Obrigatorio !!!");
-		if (valor <= 0) throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");
-		if (quantidade < 0) throw new DomainException("Quantidade nao pode ser negativo ou menor que 0");
+		if (nome == null || nome.isBlank()) throw new DomainException("Nome Do Produto Não Pode Ser Null");
+		if (categoriaId == null) throw new DomainException("Categoria e Obrigatorio");
+		if (valor <= 0) throw new DomainException("Produto Não Pode Ter Valor Negativo ou Menor Que 0.00");
+		if (quantidade < 0) throw new DomainException("Produto Não Pode Ter Quantidade Negativo");
 		
 		this.id =id;
 		this.nome = nome;

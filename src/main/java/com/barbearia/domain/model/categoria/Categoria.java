@@ -11,7 +11,7 @@ public class Categoria {
 	private String nome;
 
 	public Categoria(CategoriaId id,String nome) {
-		if (nome == null) throw new DomainException("Nome E Obrigatorio!!!");
+		if (nome == null || nome.isBlank()) throw new DomainException("Nome Da Categoria e Obrigatorio");
 		this.id = id;
 		this.nome = nome;
 	}
@@ -39,7 +39,7 @@ public class Categoria {
 	
 	public void alterarNome(String nome) {
 		
-		if (nome ==null || nome.isBlank()) throw new DomainException("Nome da Categoria Obrigatorio");
+		if (nome ==null || nome.isBlank()) throw new DomainException("Alterar Nome Da Categoria Não Pode Ser Null");
 		
 		this.nome=nome;
 	}
