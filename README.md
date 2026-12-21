@@ -10,6 +10,9 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
+![H2](https://img.shields.io/badge/H2_Database-004088?style=for-the-badge&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
 
 > 🚧 **Em desenvolvimento** — veja os [próximos passos](#-próximos-passos).
 
@@ -21,9 +24,14 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 - **Chamar o próximo:** o primeiro da fila passa para `ATENDIMENTO_EM_ANDAMENTO`, com o horário de início registrado.
 - **Consultar o atendimento atual** e os **cancelados**, **cancelar** quem ainda está na fila e **excluir** atendimentos.
 - **Adicionar produtos ao atendimento** com baixa de estoque validada no domínio.
+- **Remover um produto do atendimento**, devolvendo a quantidade ao estoque.
 - **Finalizar o atendimento** informando a forma de pagamento (`DINHEIRO`, `CARTAO` ou `PIX`): o valor total é somado a partir dos itens consumidos, e o pagamento é registrado como `PAGO`.
 - **Resposta do atendimento com os itens**, o subtotal de cada produto e o valor total.
 - **CRUD completo** de produtos e categorias, e cadastro, consulta e alteração de clientes.
+- **Bean Validation nos requests** (`@Valid`, `@NotBlank`, `@NotNull`, `@Positive`), com as mensagens de cada campo devolvidas no JSON de erro.
+- **Status HTTP corretos:** `201 Created` nos cadastros, `200 OK` nas consultas e alterações, `204 No Content` nas exclusões.
+- **Documentação interativa com Swagger** (springdoc-openapi) para testar os endpoints pelo navegador.
+- **Testes automatizados com JUnit 5**: regras de domínio e repositórios (`@DataJpaTest` com banco H2 em memória).
 - **Tratamento global de exceções** com `@RestControllerAdvice`, convertendo cada tipo de erro no status HTTP adequado e devolvendo sempre o mesmo JSON de erro (`dataHora`, `status`, `erro`, `mensagem`, `caminho`).
 
 ---
@@ -72,7 +80,7 @@ src/main/java/com/barbearia
 
 | Método | Rota | Descrição |
 |---|---|---|
-| `POST` | `/cliente` | Cadastra o cliente e o coloca na fila |
+| `POST` | `/cliente` | Cadastra o cliente e o coloca na fila (`201 Created`) |
 | `GET` | `/cliente` | Lista os clientes |
 | `GET` | `/cliente/{id}` | Busca um cliente |
 | `PUT` | `/cliente/{id}` | Altera o nome do cliente |
@@ -81,6 +89,7 @@ src/main/java/com/barbearia
 | `GET` | `/atendimento/cancelados` | Lista os atendimentos cancelados |
 | `PUT` | `/atendimento/chamar-proximo` | Chama o próximo da fila |
 | `PUT` | `/atendimento/{id}/adiciona-produto` | Adiciona um produto ao atendimento e baixa o estoque |
+| `DELETE` | `/atendimento/{id}/item/{itemId}` | Remove um item do atendimento e devolve a quantidade ao estoque |
 | `PUT` | `/atendimento/{id}/cancelar` | Cancela um atendimento que ainda está na fila |
 | `DELETE` | `/atendimento/{id}` | Exclui um atendimento |
 
@@ -96,7 +105,7 @@ src/main/java/com/barbearia
 |---|---|---|
 | `GET` | `/produto` | Lista os produtos |
 | `GET` | `/produto/{id}` | Busca um produto |
-| `POST` | `/produto` | Cadastra um produto |
+| `POST` | `/produto` | Cadastra um produto (`201 Created`) |
 | `PUT` | `/produto/{id}` | Altera um produto |
 | `DELETE` | `/produto/{id}` | Exclui um produto |
 
@@ -106,7 +115,7 @@ src/main/java/com/barbearia
 |---|---|---|
 | `GET` | `/categoria` | Lista as categorias |
 | `GET` | `/categoria/{id}` | Busca uma categoria |
-| `POST` | `/categoria` | Cadastra uma categoria |
+| `POST` | `/categoria` | Cadastra uma categoria (`201 Created`) |
 | `PUT` | `/categoria/{id}` | Altera uma categoria |
 | `DELETE` | `/categoria/{id}` | Exclui uma categoria |
 
@@ -164,6 +173,7 @@ src/main/java/com/barbearia
   "status": "ATENDIMENTO_EM_ANDAMENTO",
   "itens": [
     {
+      "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
       "produtoId": "8b1d2c3e-4f5a-6b7c-8d9e-0f1a2b3c4d5e",
       "quantidade": 2,
       "valorUnitario": 35.0,
@@ -195,6 +205,10 @@ Resposta → `201 Created`
 }
 ```
 
+**Remover um item do atendimento** — `DELETE /atendimento/{id}/item/{itemId}` → `200 OK`
+
+O `itemId` é o `id` de cada item na lista `itens`. A resposta é o atendimento atualizado, e a quantidade removida volta para o estoque do produto.
+
 > Os IDs e horários acima são apenas exemplos.
 
 ---
@@ -203,6 +217,7 @@ Resposta → `201 Created`
 
 | Exceção | Status | Quando acontece |
 |---|---|---|
+| `MethodArgumentNotValidException` | `400 Bad Request` | Campo inválido no request (ex.: nome em branco, quantidade menor ou igual a 0) |
 | `DomainException` | `400 Bad Request` | Regra de negócio violada (ex.: chamar quem não está na fila, estoque insuficiente) |
 | `ApplicationException` | `404 Not Found` | Recurso não encontrado (ex.: produto ou atendimento inexistente) |
 | `InfrastructureException` | `404 Not Found` | Falha ao localizar o registro no banco |
@@ -221,6 +236,18 @@ Todos os erros voltam no **mesmo formato JSON** (`ErroResponse`), montado por um
 }
 ```
 
+Quando a falha é de validação, a `mensagem` lista cada campo com o seu erro:
+
+```json
+{
+  "dataHora": "18/12/2026 10:15:02",
+  "status": 400,
+  "erro": "Bad Request",
+  "mensagem": "nome: Nome é Obrigatorio; valor: Valor Tem Que Ser Maior Que 0",
+  "caminho": "/produto"
+}
+```
+
 Nos erros `409` e `500`, a mensagem é genérica, para não expor detalhes internos do banco ou do servidor.
 
 ---
@@ -231,8 +258,8 @@ Nos erros `409` e `500`, a mensagem é genérica, para não expor detalhes inter
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/thiagohenriquebdev/BarbeariaAPI-Arquitetura-DDD-.git
-cd BarbeariaAPI-Arquitetura-DDD-
+git clone https://github.com/thiagohenriquebdev/BarbeariaAPI-Arquitetura-DDD.git
+cd BarbeariaAPI-Arquitetura-DDD
 
 # 2. Ajuste usuário e senha do MySQL em src/main/resources/application.properties
 
@@ -241,7 +268,21 @@ cd BarbeariaAPI-Arquitetura-DDD-
 mvnw.cmd spring-boot:run      # Windows
 ```
 
-A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (`ddl-auto=update`). Para testar, use o Postman ou o Insomnia com os exemplos acima.
+A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (`ddl-auto=update`). Para testar, abra o **Swagger** em `http://localhost:8080/swagger-ui.html` ou use o Postman/Insomnia com os exemplos acima.
+
+---
+
+## 🧪 Testes
+
+Os testes usam **JUnit 5** e **AssertJ**, com o banco **H2 em memória** (perfil `test`, configurado em `application-test.properties`), então não é preciso ter o MySQL rodando.
+
+- **Domínio** (`CategoriaTest`, `ClienteTest`, `ProdutoTest`): criação das entidades e regras como a baixa de estoque.
+- **Repositórios** (`CategoriaRepositoryTest`, `ClienteRepositoryTest`, `ProdutoRepositoryTest`): salvar e buscar com `@DataJpaTest`, passando pelos mappers.
+
+```bash
+./mvnw test        # Linux/Mac
+mvnw.cmd test      # Windows
+```
 
 ---
 
@@ -250,10 +291,14 @@ A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (
 - [x] Mapear o relacionamento `Atendimento` → `ItemAtendimento` (`@OneToMany` / `@ManyToOne`)
 - [x] Gravar os itens do atendimento ao salvar
 - [x] Somar o valor total dos itens na finalização com pagamento
-- [ ] Bean Validation nos requests (`@Valid`, `@NotBlank`, `@Positive`)
+- [x] Bean Validation nos requests (`@Valid`, `@NotBlank`, `@Positive`)
 - [x] Respostas de erro em JSON padronizado (`ErroResponse`)
-- [ ] `201 Created` nos demais endpoints de cadastro (a finalização já responde `201`)
-- [ ] Testes unitários com JUnit 5 e Mockito
+- [x] `201 Created` nos endpoints de cadastro
+- [x] Remover produto do atendimento com devolução ao estoque
+- [x] Documentação com Swagger (springdoc-openapi)
+- [x] Testes do domínio e dos repositórios com JUnit 5 e H2
+- [ ] Testes dos casos de uso com Mockito
+- [ ] Testes dos controllers com MockMvc
 - [ ] `docker-compose` com o MySQL
 
 ---
