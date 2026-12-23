@@ -1,5 +1,6 @@
 package com.barbearia.infrastructure.entity;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import jakarta.persistence.Entity;
@@ -16,7 +17,7 @@ public class ItemAtendimentoEntity {
 	private UUID id;
 	
 	private int quantidade;
-	private double valor;
+	private BigDecimal valor;
 	
 	@ManyToOne 
 	@JoinColumn (name = "atendimento_id")
@@ -29,7 +30,7 @@ public class ItemAtendimentoEntity {
 	public ItemAtendimentoEntity() {
 	}
 
-	public ItemAtendimentoEntity(UUID id, int quantidade, double valor, AtendimentoEntity atendimento,
+	public ItemAtendimentoEntity(UUID id, int quantidade, BigDecimal valor, AtendimentoEntity atendimento,
 			ProdutoEntity produto) {
 		this.id = id;
 		this.quantidade = quantidade;
@@ -54,11 +55,11 @@ public class ItemAtendimentoEntity {
 		this.quantidade = quantidade;
 	}
 
-	public double getValor() {
+	public BigDecimal getValor() {
 		return valor;
 	}
 
-	public void setValor(double valor) {
+	public void setValor(BigDecimal valor) {
 		this.valor = valor;
 	}
 

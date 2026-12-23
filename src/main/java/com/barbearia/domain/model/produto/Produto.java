@@ -1,5 +1,7 @@
 package com.barbearia.domain.model.produto;
 
+import java.math.BigDecimal;
+
 import com.barbearia.domain.exception.DomainException;
 import com.barbearia.domain.model.categoria.CategoriaId;
 
@@ -8,19 +10,19 @@ public class Produto {
 
 	private ProdutoId id;
 	private String nome;
-	private double valor;
+	private BigDecimal valor;
 	private int quantidade;
 	private CategoriaId categoriaId;
 
 
-	public Produto(String nome, double valor, int quantidade, CategoriaId categoriaId) {	
+	public Produto(String nome, BigDecimal valor, int quantidade, CategoriaId categoriaId) {	
 		this(new ProdutoId(),nome,valor,quantidade,categoriaId);
 	}
 
-	public Produto(ProdutoId id,String nome,double valor , int quantidade,CategoriaId categoriaId) {
+	public Produto(ProdutoId id,String nome,BigDecimal valor , int quantidade,CategoriaId categoriaId) {
 		if (nome == null || nome.isBlank()) throw new DomainException("Nome Do Produto Não Pode Ser Null");
 		if (categoriaId == null) throw new DomainException("Categoria e Obrigatorio");
-		if (valor <= 0) throw new DomainException("Produto Não Pode Ter Valor Negativo ou Menor Que 0.00");
+		if (valor ==null ||valor.compareTo(BigDecimal.ZERO) <= 0 ) throw new DomainException("Produto Não Pode Ter Valor Negativo ou Menor Que 0.00");
 		if (quantidade < 0) throw new DomainException("Produto Não Pode Ter Quantidade Negativo");
 		
 		this.id =id;
@@ -46,11 +48,11 @@ public class Produto {
 		this.nome = nome;
 	}
 	
-	public double getValor() {
+	public BigDecimal getValor() {
 		return valor;
 	}
 
-	public void setValor(double valor) {
+	public void setValor(BigDecimal valor) {
 		this.valor = valor;
 	}
 
@@ -84,10 +86,10 @@ public class Produto {
 		this.quantidade+=quantidade;
 	}
 	
-	public void alterarNome(String nome , int quantidade , double valor) {
+	public void alterarNome(String nome , int quantidade , BigDecimal valor) {
 		
 		if (nome == null || nome.isBlank()) throw new DomainException("Nome Nao Pode Ser Nullo  ou String Vazia !!!");
-		if (valor <= 0) throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");	
+		if (valor ==null ||valor.compareTo(BigDecimal.ZERO) <= 0 ) throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");	
 		if (quantidade < 0) throw new DomainException("Quantidade nao pode ser negativo ou menor que 0");
 		
 		this.nome=nome;

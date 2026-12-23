@@ -1,5 +1,6 @@
 package com.barbearia.application.dto.request;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import jakarta.validation.constraints.NotBlank;
@@ -11,13 +12,15 @@ public record ProdutoRequest(
 		@NotBlank (message = "Nome é Obrigatorio")
 		String nome,
 		
+		@NotNull (message = "Valor Não Pode Ser Null")
 		@Positive (message = "Valor Tem Que Ser Maior Que 0")
-		double valor,
+		BigDecimal valor,
 		
 		@Positive (message = "Quantidade Tem Que Ser Maior Que 0")
 		int quantidade,
 		
 		@NotNull (message = "Categoria é Obrigatorio")
 		UUID categoriaId) {
+	
 
 }

@@ -3,6 +3,8 @@ package com.barbearia.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.math.BigDecimal;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +21,7 @@ public class ProdutoTest {
 		
 		Categoria categoria = new Categoria(new CategoriaId(),"Bebida");
 		
-		DomainException erro = assertThrows(DomainException.class,() -> new Produto(null, 10, 5, categoria.getId()));
+		DomainException erro = assertThrows(DomainException.class,() -> new Produto(null,"",new BigDecimal(10), 5, categoria.getId()));
 		
 		assertThat(erro.getMessage()).isEqualTo("Nome Do Produto Não Pode Ser Null");
 		
@@ -31,7 +33,7 @@ public class ProdutoTest {
 		
 		Categoria categoria = new Categoria(new CategoriaId(),"Bebida");
 		
-		DomainException erroValorNegativo = assertThrows(DomainException.class,() -> new Produto("Coca-Cola", -20.0, 5, categoria.getId()));
+		DomainException erroValorNegativo = assertThrows(DomainException.class,() -> new Produto("Coca-Cola",new BigDecimal(-20), 5, categoria.getId()));
 
 		
 		assertThat(erroValorNegativo.getMessage()).isEqualTo("Produto Não Pode Ter Valor Negativo ou Menor Que 0.00");
@@ -44,7 +46,7 @@ public class ProdutoTest {
 		
 		Categoria categoria = new Categoria(new CategoriaId(),"Bebida");
 		
-		DomainException erro = assertThrows(DomainException.class,() -> new Produto("Coca-Cola", 55, -5,categoria.getId()));
+		DomainException erro = assertThrows(DomainException.class,() -> new Produto("Coca-Cola",new BigDecimal(55),-5,categoria.getId()));
 		
 		assertThat(erro.getMessage()).isEqualTo("Produto Não Pode Ter Quantidade Negativo");
 		
@@ -55,7 +57,7 @@ public class ProdutoTest {
 	void produtoComCategoriaNull() {
 		
 		
-		DomainException erro = assertThrows(DomainException.class,() -> new Produto("Coca-Cola", 55, 10,null));
+		DomainException erro = assertThrows(DomainException.class,() -> new Produto("Coca-Cola",new BigDecimal(55), 10,null));
 		
 		assertThat(erro.getMessage()).isEqualTo("Categoria e Obrigatorio");
 	}

@@ -2,6 +2,7 @@ package com.barbearia.resource.produto;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
@@ -41,7 +42,7 @@ public class ProdutoRepositoryTest {
 		
 		Categoria categoria = categoriaRepository.salvar(new Categoria("Bebidas"));
 		
-		Produto produto = produtoRepository.salvar(new Produto("Coca-Cola",8.00,5,categoria.getId()));
+		Produto produto = produtoRepository.salvar(new Produto("Coca-Cola",new BigDecimal(8),5,categoria.getId()));
 
 		entityManager.flush();
 		entityManager.clear();
@@ -52,14 +53,10 @@ public class ProdutoRepositoryTest {
 		
 		assertThat(result).isPresent();
 		assertThat(result.get().getNome()).isEqualTo("Coca-Cola");
-		assertThat(result.get().getValor()).isEqualTo(8.00);
+		assertThat(result.get().getValor()).isEqualByComparingTo("8.00");
 		assertThat(result.get().getQuantidade()).isEqualTo(5);
 		assertThat(result.get().getCategoriaId()).isEqualTo(categoria.getId());
 		
 		}
-	
-	
-	
-	
 
 }

@@ -1,5 +1,6 @@
 package com.barbearia.infrastructure.entity;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,7 @@ public class AtendimentoEntity {
 	private Instant dataChegada;
 	private Instant dataAtendimento;
 	private Instant terminioAtendimento;
-	private double valorTotal;
+	private BigDecimal valorTotal;
 	
 	@Enumerated(EnumType.STRING)
 	private StatusAtendimento statusAtendimento;
@@ -45,7 +46,7 @@ public class AtendimentoEntity {
 	}
 	
 	public AtendimentoEntity(UUID id, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
-			double valorTotal,StatusAtendimento statusAtendimento,ClienteEntity cliente) {
+			BigDecimal valorTotal,StatusAtendimento statusAtendimento,ClienteEntity cliente) {
 		this.id = id;
 		this.dataChegada = dataChegada;
 		this.dataAtendimento = dataAtendimento;
@@ -87,11 +88,11 @@ public class AtendimentoEntity {
 		this.terminioAtendimento = terminioAtendimento;
 	}
 
-	public double getValorTotal() {
+	public BigDecimal getValorTotal() {
 		return valorTotal;
 	}
 
-	public void setValorTotal(double valorTotal) {
+	public void setValorTotal(BigDecimal valorTotal) {
 		this.valorTotal = valorTotal;
 	}
 

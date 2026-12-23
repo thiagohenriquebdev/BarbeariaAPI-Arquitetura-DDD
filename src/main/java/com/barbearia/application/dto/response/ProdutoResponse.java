@@ -1,12 +1,13 @@
 package com.barbearia.application.dto.response;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import com.barbearia.domain.model.categoria.Categoria;
 import com.barbearia.domain.model.produto.Produto;
 
 public record ProdutoResponse (String nome,
-							   double valor,
+							   BigDecimal valor,
 							   int quantidade,
 							   UUID produtoId,
 							   UUID categoriaId){

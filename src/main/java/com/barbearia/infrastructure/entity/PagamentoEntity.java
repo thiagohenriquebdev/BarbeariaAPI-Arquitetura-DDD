@@ -1,5 +1,6 @@
 package com.barbearia.infrastructure.entity;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import com.barbearia.domain.enums.FormaPagamento;
@@ -23,7 +24,7 @@ public class PagamentoEntity {
 	@OneToOne
 	@JoinColumn(name = "atendimento_id" , unique=true)
 	private AtendimentoEntity atendimento;
-	private double valorTotal;
+	private BigDecimal valorTotal;
 	
 	@Enumerated(EnumType.STRING)
 	private StatusPagamento statusPagamento;
@@ -33,7 +34,7 @@ public class PagamentoEntity {
 	public PagamentoEntity() {
 	}
 
-	public PagamentoEntity(UUID id, AtendimentoEntity atendimento, double valorTotal, StatusPagamento statusPagamento,
+	public PagamentoEntity(UUID id, AtendimentoEntity atendimento, BigDecimal valorTotal, StatusPagamento statusPagamento,
 			FormaPagamento formaPagamento) {
 		this.id = id;
 		this.atendimento = atendimento;
@@ -58,11 +59,11 @@ public class PagamentoEntity {
 		this.atendimento = atendimento;
 	}
 
-	public double getValorTotal() {
+	public BigDecimal getValorTotal() {
 		return valorTotal;
 	}
 
-	public void setValorTotal(double valorTotal) {
+	public void setValorTotal(BigDecimal valorTotal) {
 		this.valorTotal = valorTotal;
 	}
 

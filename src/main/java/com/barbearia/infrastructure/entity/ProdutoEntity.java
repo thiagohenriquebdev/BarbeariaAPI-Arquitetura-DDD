@@ -1,5 +1,6 @@
 package com.barbearia.infrastructure.entity;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import jakarta.persistence.Entity;
@@ -16,7 +17,7 @@ public class ProdutoEntity {
 	private UUID id;
 	
 	private String nome;
-	private double valor;
+	private BigDecimal valor;
 	private int quantidade;
 	
 	@ManyToOne
@@ -26,7 +27,7 @@ public class ProdutoEntity {
 	public ProdutoEntity() {
 	}
 
-	public ProdutoEntity(UUID id, String nome, double valor, int quantidade, CategoriaEntity categoria) {
+	public ProdutoEntity(UUID id, String nome, BigDecimal valor, int quantidade, CategoriaEntity categoria) {
 		this.id = id;
 		this.nome = nome;
 		this.valor = valor;
@@ -50,11 +51,11 @@ public class ProdutoEntity {
 		this.nome = nome;
 	}
 
-	public double getValor() {
+	public BigDecimal getValor() {
 		return valor;
 	}
 
-	public void setValor(double valor) {
+	public void setValor(BigDecimal valor) {
 		this.valor = valor;
 	}
 

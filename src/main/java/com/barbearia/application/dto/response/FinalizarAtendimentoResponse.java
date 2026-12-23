@@ -1,5 +1,6 @@
 package com.barbearia.application.dto.response;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -20,7 +21,7 @@ public record FinalizarAtendimentoResponse (UUID atendimento,String nomeCliente,
 		Instant terminioAtendimento,
 		StatusPagamento statusPagamento,
 		FormaPagamento formaPagamento,
-		double valorTotal){
+		BigDecimal valorTotal){
 			
 	public static FinalizarAtendimentoResponse from(Atendimento atendimento , Pagamento pagamento,Cliente cliente) {
 		

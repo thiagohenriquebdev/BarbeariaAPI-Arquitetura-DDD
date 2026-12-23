@@ -1,5 +1,7 @@
 package com.barbearia.domain.model.pagamento;
 
+import java.math.BigDecimal;
+
 import com.barbearia.domain.enums.FormaPagamento;
 import com.barbearia.domain.enums.StatusPagamento;
 import com.barbearia.domain.exception.DomainException;
@@ -9,15 +11,15 @@ public class Pagamento {
 	
 	private PagamentoId id;
 	private AtendimentoId atendimentoId;
-	private double valorTotal;
+	private BigDecimal valorTotal;
 	
 
 	private StatusPagamento statusPagamento;
 	private FormaPagamento formaPagamento;
-	public Pagamento(PagamentoId id, AtendimentoId atendimentoId, double valorTotal, StatusPagamento statusPagamento,
+	public Pagamento(PagamentoId id, AtendimentoId atendimentoId, BigDecimal valorTotal, StatusPagamento statusPagamento,
 			FormaPagamento formaPagamento) {
 		
-		if (valorTotal <= 0) {
+		if (valorTotal.compareTo(BigDecimal.ZERO) <= 0) {
 			throw new DomainException("Valor Total Nao Pode Ser Igual ou Menor Que $0.00");
 		}
 		this.id = id;
@@ -27,7 +29,7 @@ public class Pagamento {
 		this.formaPagamento = formaPagamento;
 	}
 	
-	public Pagamento(AtendimentoId id ,double valorTotal ,FormaPagamento formaPagamento) {
+	public Pagamento(AtendimentoId id ,BigDecimal valorTotal ,FormaPagamento formaPagamento) {
 		this(new PagamentoId(),id,valorTotal ,StatusPagamento.PENDENTE,formaPagamento);
 	}
 
@@ -47,11 +49,11 @@ public class Pagamento {
 		this.atendimentoId = atendimentoId;
 	}
 
-	public double getValorTotal() {
+	public BigDecimal getValorTotal() {
 		return valorTotal;
 	}
 
-	public void setValorTotal(double valorTotal) {
+	public void setValorTotal(BigDecimal valorTotal) {
 		this.valorTotal = valorTotal;
 	}
 

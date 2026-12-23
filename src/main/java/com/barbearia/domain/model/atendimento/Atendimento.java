@@ -1,5 +1,6 @@
 package com.barbearia.domain.model.atendimento;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +16,7 @@ public class Atendimento {
 	private Instant dataChegada;
 	private Instant dataAtendimento;
 	private Instant terminioAtendimento;
-	private double valorTotal;
+	private BigDecimal valorTotal;
 	
 	private StatusAtendimento statusAtendimento;
 	private ClienteId clienteId;
@@ -23,7 +24,7 @@ public class Atendimento {
 
 	
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
-			double valorTotal,StatusAtendimento statusAtendimento) {
+			BigDecimal valorTotal,StatusAtendimento statusAtendimento) {
 		this.id = id;
 		this.clienteId=clienteId;
 		this.dataChegada = dataChegada;
@@ -34,7 +35,7 @@ public class Atendimento {
 	}
 	
 	public Atendimento(ClienteId clienteId) {
-		this(new AtendimentoId(),clienteId,Instant.now(),null,null,0,StatusAtendimento.AGUARDANDO_FILA);
+		this(new AtendimentoId(),clienteId,Instant.now(),null,null,BigDecimal.ZERO,StatusAtendimento.AGUARDANDO_FILA);
 	}
 
 	public AtendimentoId getId() {
@@ -77,11 +78,11 @@ public class Atendimento {
 		this.terminioAtendimento = terminioAtendimento;
 	}
 
-	public double getValorTotal() {
+	public BigDecimal getValorTotal() {
 		return valorTotal;
 	}
 
-	public void setValorTotal(double valorTotal) {
+	public void setValorTotal(BigDecimal valorTotal) {
 		this.valorTotal = valorTotal;
 	}
 
@@ -102,9 +103,9 @@ public class Atendimento {
 	}
 	
 	//Adicionar Produto Ao Atendimento
-	public void adicionarProduto(ProdutoId produtoId,int quantidade ,double valorUnitario) {
+	public void adicionarProduto(ProdutoId produtoId,int quantidade ,BigDecimal valorUnitario) {
 		if (quantidade <= 0) throw new DomainException("Quantidade Tem Que Ser Maior Que 0");
-		if (valorUnitario <= 0) throw new DomainException("Valor Deve Ser Maior Que 0");
+		if (valorUnitario.compareTo(BigDecimal.ZERO) <= 0) throw new DomainException("Valor Deve Ser Maior Que 0");
 		if (statusAtendimento !=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO &&
 				statusAtendimento !=StatusAtendimento.AGUARDANDO_FILA) throw new DomainException("So e Possivel Adicionar Produto em Cliente em Andamento ou Na Fila");
 		
@@ -160,8 +161,9 @@ public class Atendimento {
 		this.items = items;
 	}
 
-	public double getTotal() {
-		return items.stream().mapToDouble(ItemAtendimento::getSubTotal).sum();
+	public BigDecimal getTotal() {
+		return items.stream().map(ItemAtendimento::getSubTotal)
+				.reduce(BigDecimal.ZERO,BigDecimal::add);
 	}
 	
 	
