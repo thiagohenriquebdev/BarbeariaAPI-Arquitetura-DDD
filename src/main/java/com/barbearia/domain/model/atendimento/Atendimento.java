@@ -26,6 +26,8 @@ public class Atendimento {
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
 			BigDecimal valorTotal,StatusAtendimento statusAtendimento) {
 		this.id = id;
+		if (clienteId ==null) throw new DomainException("Para Iniciar Um Atendimento , Deve Existir um cliente .");
+		
 		this.clienteId=clienteId;
 		this.dataChegada = dataChegada;
 		this.dataAtendimento = dataAtendimento;
@@ -97,7 +99,7 @@ public class Atendimento {
 	//Iniciar Atendimento
 	public void iniciarAtendimento() {
 		if (statusAtendimento != StatusAtendimento.AGUARDANDO_FILA)	throw new DomainException("So e Possivel Chamar Cliente que esta na Fila!");
-		
+		if (clienteId ==null) throw new DomainException("Para Iniciar Um Atendimento , Deve Existir um cliente .");
 		this.statusAtendimento=StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO;
 		this.dataAtendimento=Instant.now();
 	}

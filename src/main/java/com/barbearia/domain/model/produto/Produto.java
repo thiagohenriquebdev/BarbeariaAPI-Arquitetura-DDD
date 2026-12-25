@@ -91,10 +91,19 @@ public class Produto {
 		if (nome == null || nome.isBlank()) throw new DomainException("Nome Nao Pode Ser Nullo  ou String Vazia !!!");
 		if (valor ==null ||valor.compareTo(BigDecimal.ZERO) <= 0 ) throw new DomainException("Valor do produto nao pode ser negativo ou menor que 0.00");	
 		if (quantidade < 0) throw new DomainException("Quantidade nao pode ser negativo ou menor que 0");
-		
+
 		this.nome=nome;
 		this.quantidade=quantidade;
 		this.valor=valor;
 		
 	}
+	
+	public void alterarCategoria(CategoriaId categoriaId) {
+		
+		if (categoriaId== null ) throw new DomainException("Categoria Nao Existe");
+		
+		this.categoriaId=categoriaId;
+		
+	}
+	
 }

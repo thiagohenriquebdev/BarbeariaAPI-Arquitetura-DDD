@@ -3,9 +3,6 @@ package com.barbearia.domain.model.produto;
 import java.util.Objects;
 import java.util.UUID;
 
-import jakarta.persistence.Embeddable;
-
-@Embeddable
 public record ProdutoId(UUID valor) {
 
     public ProdutoId {
