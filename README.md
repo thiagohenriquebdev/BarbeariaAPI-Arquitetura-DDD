@@ -11,6 +11,7 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 ![JUnit 5](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white)
+![Mockito](https://img.shields.io/badge/Mockito-78A641?style=for-the-badge&logoColor=white)
 ![H2](https://img.shields.io/badge/H2_Database-004088?style=for-the-badge&logoColor=white)
 ![Swagger](https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
 
@@ -31,7 +32,8 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 - **Bean Validation nos requests** (`@Valid`, `@NotBlank`, `@NotNull`, `@Positive`), com as mensagens de cada campo devolvidas no JSON de erro.
 - **Status HTTP corretos:** `201 Created` nos cadastros, `200 OK` nas consultas e alterações, `204 No Content` nas exclusões.
 - **Documentação interativa com Swagger** (springdoc-openapi) para testar os endpoints pelo navegador.
-- **Testes automatizados com JUnit 5**: regras de domínio e repositórios (`@DataJpaTest` com banco H2 em memória).
+- **Valores em `BigDecimal`**, para não ter erro de arredondamento com dinheiro.
+- **Testes automatizados com JUnit 5 e Mockito**: regras de domínio, casos de uso de cadastro e repositórios (`@DataJpaTest` com banco H2 em memória).
 - **Tratamento global de exceções** com `@RestControllerAdvice`, convertendo cada tipo de erro no status HTTP adequado e devolvendo sempre o mesmo JSON de erro (`dataHora`, `status`, `erro`, `mensagem`, `caminho`).
 
 ---
@@ -69,6 +71,7 @@ src/main/java/com/barbearia
 
 - O **modelo de domínio é separado das entidades JPA**. Os mappers convertem um no outro, então as regras não dependem do banco.
 - Os **itens do atendimento** (`ItemAtendimento`) têm identidade própria e são mapeados como `@OneToMany` com `cascade` e `orphanRemoval` a partir do `Atendimento`.
+- O domínio **não tem setters públicos**: o estado só muda por métodos de negócio (`alterarNome()`, `alterarCategoria()`, `iniciarAtendimento()`), que validam a regra antes. A lista de itens é devolvida como cópia imutável.
 - As **transições de estado ficam na própria entidade**. Exemplo: `Atendimento.iniciarAtendimento()` só aceita clientes com status `AGUARDANDO_FILA`, e `Produto.baixarEstoque()` impede estoque negativo.
 - Cada camada tem a **sua própria exceção**, e o handler global decide o status HTTP.
 
@@ -106,7 +109,7 @@ src/main/java/com/barbearia
 | `GET` | `/produto` | Lista os produtos |
 | `GET` | `/produto/{id}` | Busca um produto |
 | `POST` | `/produto` | Cadastra um produto (`201 Created`) |
-| `PUT` | `/produto/{id}` | Altera um produto |
+| `PUT` | `/produto/{id}` | Altera nome, valor, quantidade e categoria do produto |
 | `DELETE` | `/produto/{id}` | Exclui um produto |
 
 ### Categorias — `/categoria`
@@ -274,9 +277,10 @@ A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (
 
 ## 🧪 Testes
 
-Os testes usam **JUnit 5** e **AssertJ**, com o banco **H2 em memória** (perfil `test`, configurado em `application-test.properties`), então não é preciso ter o MySQL rodando.
+Os testes usam **JUnit 5**, **AssertJ** e **Mockito**. Os de repositório rodam com o banco **H2 em memória** (perfil `test`, configurado em `application-test.properties`), então não é preciso ter o MySQL rodando.
 
-- **Domínio** (`CategoriaTest`, `ClienteTest`, `ProdutoTest`): criação das entidades e regras como a baixa de estoque.
+- **Domínio** (`AtendimentoTest`, `CategoriaTest`, `ClienteTest`, `ProdutoTest`): criação das entidades e regras como a baixa de estoque.
+- **Casos de uso** (`CategoriaServiceTest`, `ClienteServiceTest`, `ProdutoServiceTest`): cadastros com os repositórios simulados pelo Mockito.
 - **Repositórios** (`CategoriaRepositoryTest`, `ClienteRepositoryTest`, `ProdutoRepositoryTest`): salvar e buscar com `@DataJpaTest`, passando pelos mappers.
 
 ```bash
@@ -297,7 +301,10 @@ mvnw.cmd test      # Windows
 - [x] Remover produto do atendimento com devolução ao estoque
 - [x] Documentação com Swagger (springdoc-openapi)
 - [x] Testes do domínio e dos repositórios com JUnit 5 e H2
-- [ ] Testes dos casos de uso com Mockito
+- [x] Valores em `BigDecimal`
+- [x] Domínio sem setters públicos e sem anotações do JPA
+- [x] Testes dos casos de uso de cadastro com Mockito
+- [ ] Testes do fluxo de atendimento e da finalização
 - [ ] Testes dos controllers com MockMvc
 - [ ] `docker-compose` com o MySQL
 
