@@ -20,23 +20,15 @@ public class Categoria {
 		
 		this(new CategoriaId(),nome);
 	}
-
+	
 	public CategoriaId getId() {
 		return id;
-	}
-
-	public void setId(CategoriaId id) {
-		this.id = id;
 	}
 
 	public String getNome() {
 		return nome;
 	}
 
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-	
 	public void alterarNome(String nome) {
 		
 		if (nome ==null || nome.isBlank()) throw new DomainException("Alterar Nome Da Categoria Não Pode Ser Null");

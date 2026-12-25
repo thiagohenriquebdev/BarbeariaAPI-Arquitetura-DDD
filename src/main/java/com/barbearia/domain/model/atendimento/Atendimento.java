@@ -24,7 +24,7 @@ public class Atendimento {
 
 	
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
-			BigDecimal valorTotal,StatusAtendimento statusAtendimento) {
+			BigDecimal valorTotal,StatusAtendimento statusAtendimento,List<ItemAtendimento> items) {
 		this.id = id;
 		if (clienteId ==null) throw new DomainException("Para Iniciar Um Atendimento , Deve Existir um cliente .");
 		
@@ -34,68 +34,50 @@ public class Atendimento {
 		this.terminioAtendimento = terminioAtendimento;
 		this.valorTotal=valorTotal;
 		this.statusAtendimento = statusAtendimento;
+		this.items= new ArrayList<>(items);
 	}
 	
 	public Atendimento(ClienteId clienteId) {
-		this(new AtendimentoId(),clienteId,Instant.now(),null,null,BigDecimal.ZERO,StatusAtendimento.AGUARDANDO_FILA);
+		this(new AtendimentoId(),
+				clienteId,
+				Instant.now(),
+				null,
+				null,
+				BigDecimal.ZERO,StatusAtendimento.AGUARDANDO_FILA,
+				new ArrayList<>());
 	}
-
 	public AtendimentoId getId() {
 		return id;
-	}
-
-	public void setId(AtendimentoId id) {
-		this.id = id;
-	}
-
-	public ClienteId getClienteId() {
-		return clienteId;
-	}
-
-	public void setClienteId(ClienteId clienteId) {
-		this.clienteId = clienteId;
 	}
 
 	public Instant getDataChegada() {
 		return dataChegada;
 	}
 
-	public void setDataChegada(Instant dataChegada) {
-		this.dataChegada = dataChegada;
-	}
-
 	public Instant getDataAtendimento() {
 		return dataAtendimento;
-	}
-
-	public void setDataAtendimento(Instant dataAtendimento) {
-		this.dataAtendimento = dataAtendimento;
 	}
 
 	public Instant getTerminioAtendimento() {
 		return terminioAtendimento;
 	}
 
-	public void setTerminioAtendimento(Instant terminioAtendimento) {
-		this.terminioAtendimento = terminioAtendimento;
-	}
-
 	public BigDecimal getValorTotal() {
 		return valorTotal;
-	}
-
-	public void setValorTotal(BigDecimal valorTotal) {
-		this.valorTotal = valorTotal;
 	}
 
 	public StatusAtendimento getStatusAtendimento() {
 		return statusAtendimento;
 	}
 
-	public void setStatusAtendimento(StatusAtendimento statusAtendimento) {
-		this.statusAtendimento = statusAtendimento;
+	public ClienteId getClienteId() {
+		return clienteId;
 	}
-	
+
+	public List<ItemAtendimento> getItems() {
+		return List.copyOf(items);
+	}
+
 	//Iniciar Atendimento
 	public void iniciarAtendimento() {
 		if (statusAtendimento != StatusAtendimento.AGUARDANDO_FILA)	throw new DomainException("So e Possivel Chamar Cliente que esta na Fila!");
@@ -153,14 +135,6 @@ public class Atendimento {
 	//Excluir Atendimento (Adicionou um cliente errado e Quer Apagar)
 	public void excluirAtendimento() {
 		if (!items.isEmpty()) throw new DomainException("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.");
-	}
-	
-	public List<ItemAtendimento> getItems() {
-		return items;
-	}
-
-	public void setItems(List<ItemAtendimento> items) {
-		this.items = items;
 	}
 
 	public BigDecimal getTotal() {

@@ -27,7 +27,7 @@ public class ItemAtendimentoEntity {
 	@JoinColumn (name = "produto_id")
 	private ProdutoEntity produto ;
 
-	public ItemAtendimentoEntity() {
+	protected ItemAtendimentoEntity() {
 	}
 
 	public ItemAtendimentoEntity(UUID id, int quantidade, BigDecimal valor, AtendimentoEntity atendimento,
@@ -43,42 +43,20 @@ public class ItemAtendimentoEntity {
 		return id;
 	}
 
-	public void setId(UUID id) {
-		this.id = id;
-	}
-
 	public int getQuantidade() {
 		return quantidade;
-	}
-
-	public void setQuantidade(int quantidade) {
-		this.quantidade = quantidade;
 	}
 
 	public BigDecimal getValor() {
 		return valor;
 	}
 
-	public void setValor(BigDecimal valor) {
-		this.valor = valor;
-	}
-
 	public AtendimentoEntity getAtendimento() {
 		return atendimento;
-	}
-
-	public void setAtendimento(AtendimentoEntity atendimento) {
-		this.atendimento = atendimento;
 	}
 
 	public ProdutoEntity getProduto() {
 		return produto;
 	}
-
-	public void setProduto(ProdutoEntity produto) {
-		this.produto = produto;
-	}
-	
-	
 	
 }

@@ -32,47 +32,27 @@ public class Pagamento {
 	public Pagamento(AtendimentoId id ,BigDecimal valorTotal ,FormaPagamento formaPagamento) {
 		this(new PagamentoId(),id,valorTotal ,StatusPagamento.PENDENTE,formaPagamento);
 	}
-
+	
 	public PagamentoId getId() {
 		return id;
-	}
-
-	public void setId(PagamentoId id) {
-		this.id = id;
 	}
 
 	public AtendimentoId getAtendimentoId() {
 		return atendimentoId;
 	}
 
-	public void setAtendimentoId(AtendimentoId atendimentoId) {
-		this.atendimentoId = atendimentoId;
-	}
-
 	public BigDecimal getValorTotal() {
 		return valorTotal;
-	}
-
-	public void setValorTotal(BigDecimal valorTotal) {
-		this.valorTotal = valorTotal;
 	}
 
 	public StatusPagamento getStatusPagamento() {
 		return statusPagamento;
 	}
 
-	public void setStatusPagamento(StatusPagamento statusPagamento) {
-		this.statusPagamento = statusPagamento;
-	}
-
 	public FormaPagamento getFormaPagamento() {
 		return formaPagamento;
 	}
 
-	public void setFormaPagamento(FormaPagamento formaPagamento) {
-		this.formaPagamento = formaPagamento;
-	}
-	
 	public void confirma(FormaPagamento formaPagamento) {
 		if (formaPagamento ==null || formaPagamento==FormaPagamento.PENDENTE ) throw new DomainException("Necessario Informa A forma de pagamento");
 

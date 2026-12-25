@@ -14,16 +14,14 @@ public class ProdutoMapper {
 	
 	public ProdutoEntity toEntity(Produto obj , CategoriaEntity categoria) {
 		
-		ProdutoEntity entity = new ProdutoEntity();
+		return new ProdutoEntity (
+				obj.getId().valor(),
+				obj.getNome(),
+				obj.getValor(),
+				obj.getQuantidade(),
+				categoria);
 		
-		entity.setId(obj.getId().valor());
-		entity.setNome(obj.getNome());
-		entity.setValor(obj.getValor());
-		entity.setQuantidade(obj.getQuantidade());
-		entity.setCategoria(categoria);
-		
-		return entity;
-		
+
 	}
 	
 	public  Produto toDomain(ProdutoEntity entity) {

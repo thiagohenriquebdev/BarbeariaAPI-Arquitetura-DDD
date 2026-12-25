@@ -11,14 +11,10 @@ public class ClienteMapper {
 
 	public ClienteEntity toEntity(Cliente cliente) {
 		
-		ClienteEntity entity = new ClienteEntity();
-		
-		entity.setId(cliente.getId().id());
-		entity.setNome(cliente.getNome());
-
-		
-		return entity;
-		
+		return new ClienteEntity(
+				cliente.getId().id(),
+				cliente.getNome());
+			
 	}
 	
 	public Cliente toDomain(ClienteEntity entity) {

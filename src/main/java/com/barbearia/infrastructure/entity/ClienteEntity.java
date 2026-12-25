@@ -22,40 +22,25 @@ public class ClienteEntity {
 	@OneToMany (mappedBy = "cliente")
 	private List<AtendimentoEntity> atendimento = new ArrayList<>();
 	
-	public ClienteEntity() {	
+	protected ClienteEntity() {	
 	}
 
-	public ClienteEntity(UUID id, String nome, List<AtendimentoEntity> atendimento) {
+	public ClienteEntity(UUID id, String nome) {
 		this.id = id;
 		this.nome = nome;
-		this.atendimento = atendimento;
 	}
-
 
 	public UUID getId() {
 		return id;
-	}
-
-	public void setId(UUID id) {
-		this.id = id;
 	}
 
 	public String getNome() {
 		return nome;
 	}
 
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-
 	public List<AtendimentoEntity> getAtendimento() {
 		return atendimento;
 	}
-
-	public void setAtendimento(List<AtendimentoEntity> atendimento) {
-		this.atendimento = atendimento;
-	}
-
 	
 	
 }

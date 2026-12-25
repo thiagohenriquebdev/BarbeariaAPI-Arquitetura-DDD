@@ -21,44 +21,24 @@ public class CategoriaEntity {
 	@OneToMany (mappedBy = "categoria")
 	private List<ProdutoEntity> produto = new ArrayList<>();
 	
-	public CategoriaEntity() {
+	protected CategoriaEntity() {
 	}
 
-	public CategoriaEntity(UUID id, String nome, List<ProdutoEntity> produto) {
+	public CategoriaEntity(UUID id, String nome) {
 		this.id = id;
 		this.nome = nome;
-		this.produto = produto;
 	}
-
-
 
 	public UUID getId() {
 		return id;
-	}
-
-	public void setId(UUID id) {
-		this.id = id;
 	}
 
 	public String getNome() {
 		return nome;
 	}
 
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-
-
-
 	public List<ProdutoEntity> getProduto() {
 		return produto;
 	}
-
-	public void setProduto(List<ProdutoEntity> produto) {
-		this.produto = produto;
-	}
-
-	
-	
 	
 }

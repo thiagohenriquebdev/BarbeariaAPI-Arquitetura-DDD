@@ -31,48 +31,27 @@ public class Produto {
 		this.quantidade=quantidade;
 		this.categoriaId = categoriaId;
 	}
-
+	
 	public ProdutoId getId() {
 		return id;
-	}
-
-	public void setId(ProdutoId id) {
-		this.id = id;
 	}
 
 	public String getNome() {
 		return nome;
 	}
 
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-	
 	public BigDecimal getValor() {
 		return valor;
-	}
-
-	public void setValor(BigDecimal valor) {
-		this.valor = valor;
 	}
 
 	public int getQuantidade() {
 		return quantidade;
 	}
 
-	public void setQuantidade(int quantidade) {
-		this.quantidade = quantidade;
-	}
-
 	public CategoriaId getCategoriaId() {
 		return categoriaId;
 	}
 
-	public void setCategoriaId(CategoriaId categoriaId) {
-		this.categoriaId = categoriaId;
-	
-	}
-	
 	public void baixarEstoque(int quantidade) {
 		if (quantidade <= 0 ) throw new  DomainException("Quantidade tem que ser maior que 0 !");
 		if(quantidade > this.quantidade) throw new DomainException("Quantidade insuficiente");

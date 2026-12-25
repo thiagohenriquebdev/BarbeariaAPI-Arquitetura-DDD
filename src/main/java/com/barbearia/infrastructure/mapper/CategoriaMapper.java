@@ -8,17 +8,12 @@ import com.barbearia.infrastructure.entity.CategoriaEntity;
 
 @Component
 public class CategoriaMapper {
-
 	
 	public CategoriaEntity toEntity (Categoria obj) {
 		
-		CategoriaEntity entity = new CategoriaEntity();
-		
-		entity.setId(obj.getId().valor());
-		entity.setNome(obj.getNome());
-
-		
-		return entity;
+		return new CategoriaEntity(
+				obj.getId().valor(),
+				obj.getNome());
 	}
 	
 	public Categoria toDomain(CategoriaEntity entity) {
@@ -27,4 +22,6 @@ public class CategoriaMapper {
 							entity.getId())
 							,entity.getNome());
 	}
+	
+
 }

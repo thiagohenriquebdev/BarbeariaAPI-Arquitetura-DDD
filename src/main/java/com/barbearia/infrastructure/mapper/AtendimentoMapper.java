@@ -1,7 +1,5 @@
 package com.barbearia.infrastructure.mapper;
 
-import java.util.ArrayList;
-
 import org.springframework.stereotype.Component;
 
 import com.barbearia.domain.model.atendimento.Atendimento;
@@ -22,35 +20,32 @@ public class AtendimentoMapper {
 
 	public AtendimentoEntity toEntity(Atendimento atendimento, ClienteEntity clienteEntity) {
 
-		AtendimentoEntity entity = new AtendimentoEntity();
+		return new AtendimentoEntity (
+				atendimento.getId().id(),
+				atendimento.getDataChegada(),
+				atendimento.getDataAtendimento(),
+				atendimento.getTerminioAtendimento(),
+				atendimento.getTotal(),
+				atendimento.getStatusAtendimento(),
+				clienteEntity);
 
-		entity.setId(atendimento.getId().id());
-		entity.setDataChegada(atendimento.getDataChegada());
-		entity.setDataAtendimento(atendimento.getDataAtendimento());
-		entity.setTerminioAtendimento(atendimento.getTerminioAtendimento());
-		entity.setValorTotal(atendimento.getTotal());
-		entity.setStatusAtendimento(atendimento.getStatusAtendimento());
-		entity.setClienteEntity(clienteEntity);
 
-		return entity;
+
 	}
 
 	public Atendimento toDomain(AtendimentoEntity entity) {
-		Atendimento atendimento = new Atendimento(new AtendimentoId(entity.getId()),
-				new ClienteId(entity.getClienteEntity().getId()),
+		
+		
+		return new Atendimento(
+				new AtendimentoId(entity.getId()),
+				new ClienteId(entity.getCliente().getId()),
 				entity.getDataChegada(),
 				entity.getDataAtendimento(),
 				entity.getTerminioAtendimento(),
 				entity.getValorTotal(),
-				entity.getStatusAtendimento());
-		
-				atendimento.setItems(new ArrayList<>(entity.getItem()
-						.stream()
-						.map(mapper::toDomain)
-						.toList()));
-						
-						return atendimento;
-		
+				entity.getStatusAtendimento(),
+				entity.getItem().stream().map(mapper::toDomain).toList());
+
 	}
 	
 	

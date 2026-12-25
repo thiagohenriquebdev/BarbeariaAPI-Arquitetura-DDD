@@ -13,15 +13,12 @@ public class PagamentoMapper {
 	
 	public PagamentoEntity toEntity(Pagamento obj,AtendimentoEntity entity) {
 		
-		PagamentoEntity pagamento = new PagamentoEntity();
-		
-		pagamento.setId(obj.getId().id());
-		pagamento.setAtendimento(entity);
-		pagamento.setValorTotal(obj.getValorTotal());
-		pagamento.setStatusPagamento(obj.getStatusPagamento());
-		pagamento.setFormaPagamento(obj.getFormaPagamento());
-		
-		return pagamento;
+		return new PagamentoEntity(
+				obj.getId().id(),
+				entity,
+				obj.getValorTotal(),
+				obj.getStatusPagamento(),
+				obj.getFormaPagamento());
 	}
 	
 	public Pagamento toDomain(PagamentoEntity obj) {

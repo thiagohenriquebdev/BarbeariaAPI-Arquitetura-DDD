@@ -15,15 +15,14 @@ public class ItemAtendimentoMapper {
 	
 	public ItemAtendimentoEntity toEntity(ItemAtendimento item,AtendimentoEntity atendimento , ProdutoEntity produto) {
 		
-		ItemAtendimentoEntity entity = new ItemAtendimentoEntity();
-		
-		entity.setId(item.getId().id());
-		entity.setQuantidade(item.getQuantidade());
-		entity.setValor(item.getValorUnitario());
-		entity.setAtendimento(atendimento);
-		entity.setProduto(produto);
+		return new ItemAtendimentoEntity (
+				
+				item.getId().id(),
+				item.getQuantidade(),
+				item.getValorUnitario(),
+				atendimento,
+				produto);
 
-		return entity;
 	}
 	
 	public ItemAtendimento toDomain(ItemAtendimentoEntity obj) {

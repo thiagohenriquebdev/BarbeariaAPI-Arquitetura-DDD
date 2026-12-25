@@ -30,20 +30,8 @@ public class ItemAtendimento {
 		return id;
 	}
 
-	public void setId(ItemAtendimentoId id) {
-		this.id = id;
-	}
-
-	public void setValorUnitario(BigDecimal valorUnitario) {
-		this.valorUnitario = valorUnitario;
-	}
-
 	public int getQuantidade() {
 		return quantidade;
-	}
-
-	public void setQuantidade(int quantidade) {
-		this.quantidade = quantidade;
 	}
 
 	public BigDecimal getValorUnitario() {
@@ -59,10 +47,4 @@ public class ItemAtendimento {
 		return produtoId;
 	}
 
-	public void setProdutoId(ProdutoId produtoId) {
-		this.produtoId = produtoId;
-	}
-	
-
-	
 }

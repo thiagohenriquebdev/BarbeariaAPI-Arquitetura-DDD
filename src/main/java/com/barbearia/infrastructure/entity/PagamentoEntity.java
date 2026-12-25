@@ -31,7 +31,7 @@ public class PagamentoEntity {
 	@Enumerated(EnumType.STRING)
 	private FormaPagamento formaPagamento;
 	
-	public PagamentoEntity() {
+	protected PagamentoEntity() {
 	}
 
 	public PagamentoEntity(UUID id, AtendimentoEntity atendimento, BigDecimal valorTotal, StatusPagamento statusPagamento,
@@ -47,42 +47,20 @@ public class PagamentoEntity {
 		return id;
 	}
 
-	public void setId(UUID id) {
-		this.id = id;
-	}
-
 	public AtendimentoEntity getAtendimento() {
 		return atendimento;
-	}
-
-	public void setAtendimento(AtendimentoEntity atendimento) {
-		this.atendimento = atendimento;
 	}
 
 	public BigDecimal getValorTotal() {
 		return valorTotal;
 	}
 
-	public void setValorTotal(BigDecimal valorTotal) {
-		this.valorTotal = valorTotal;
-	}
-
 	public StatusPagamento getStatusPagamento() {
 		return statusPagamento;
-	}
-
-	public void setStatusPagamento(StatusPagamento statusPagamento) {
-		this.statusPagamento = statusPagamento;
 	}
 
 	public FormaPagamento getFormaPagamento() {
 		return formaPagamento;
 	}
-
-	public void setFormaPagamento(FormaPagamento formaPagamento) {
-		this.formaPagamento = formaPagamento;
-	}
-	
-	
 	
 }
