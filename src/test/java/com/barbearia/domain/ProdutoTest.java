@@ -62,5 +62,78 @@ public class ProdutoTest {
 		assertThat(erro.getMessage()).isEqualTo("Categoria e Obrigatorio");
 	}
 	
+	@Test
+	@DisplayName ("Produto Deve Diminuir o Estoque")
+	void produtoDeveDiminuirQuantidade() {
+		
+		Produto produto = new Produto("Cerveja",new BigDecimal(5.00), 5, new CategoriaId());
+		
+		produto.baixarEstoque(2);
+		
+		assertThat(produto.getQuantidade()).isEqualTo(3);
+		
+	}
+	
+	@Test
+	@DisplayName ("Produto Deve Aumentar o Estoque")
+	void produtoDeveAumentarQuantidade() {
+		
+		Produto produto = new Produto("Cerveja",new BigDecimal(5.00), 5, new CategoriaId());
+		
+		produto.voltarParaEstoque(2);
+		
+		assertThat(produto.getQuantidade()).isEqualTo(7);
+		
+	}
+	
+	@Test
+	@DisplayName ("Produto Deve Alterar Nome,Quantidade,Preço")
+	void produtoDeveAlterar() {
+		
+		Produto produto = new Produto("Cerveja",new BigDecimal(5.00), 5, new CategoriaId());
+		
+		produto.alterarProduto("Coca-Cola"  , new BigDecimal("8.00") ,2);
+		
+		
+		assertThat(produto.getNome()).isEqualTo("Coca-Cola");
+		assertThat(produto.getValor()).isEqualTo("8.00");
+		assertThat(produto.getQuantidade()).isEqualTo(2);
+		
+		
+		
+	}
+	
+	@Test
+	@DisplayName("Alterar Categoria do produto")
+	void deveAlterarCategoria() {
+		
+		Categoria categoria = new Categoria("Utilitarios");
+		
+		Produto produto = new Produto("Cerveja",new BigDecimal(5.00), 5, categoria.getId());
+		
+		Categoria newCategoria = new Categoria("Bebidas");
+		
+		produto.alterarCategoria(newCategoria.getId());
+		
+		assertThat(produto.getCategoriaId()).isEqualTo(newCategoria.getId());
+		
+	}
+	
+	@Test
+	@DisplayName ("Quantidade insuficiente")
+	void naoPodeConsumirMaisQueOEstoque() {
+		
+		Produto produto = new Produto("Cerveja",new BigDecimal(5.00), 5, new CategoriaId());
+
+		
+		DomainException erro = assertThrows(DomainException.class , () -> produto.baixarEstoque(10));
+		
+		assertThat(erro.getMessage()).isEqualTo("Quantidade insuficiente");
+		
+	}
+	
+	
+	
+	
 
 }

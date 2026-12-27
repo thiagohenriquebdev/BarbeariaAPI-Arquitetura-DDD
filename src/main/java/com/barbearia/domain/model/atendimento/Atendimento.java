@@ -16,7 +16,7 @@ public class Atendimento {
 	private Instant dataChegada;
 	private Instant dataAtendimento;
 	private Instant terminioAtendimento;
-	private BigDecimal valorTotal;
+	private BigDecimal valorAtualizado;
 	
 	private StatusAtendimento statusAtendimento;
 	private ClienteId clienteId;
@@ -24,7 +24,7 @@ public class Atendimento {
 
 	
 	public Atendimento(AtendimentoId id,ClienteId clienteId, Instant dataChegada, Instant dataAtendimento, Instant terminioAtendimento,
-			BigDecimal valorTotal,StatusAtendimento statusAtendimento,List<ItemAtendimento> items) {
+			BigDecimal valorAtualizado,StatusAtendimento statusAtendimento,List<ItemAtendimento> items) {
 		this.id = id;
 		if (clienteId ==null) throw new DomainException("Para Iniciar Um Atendimento , Deve Existir um cliente .");
 		
@@ -32,7 +32,7 @@ public class Atendimento {
 		this.dataChegada = dataChegada;
 		this.dataAtendimento = dataAtendimento;
 		this.terminioAtendimento = terminioAtendimento;
-		this.valorTotal=valorTotal;
+		this.valorAtualizado=valorAtualizado;
 		this.statusAtendimento = statusAtendimento;
 		this.items= new ArrayList<>(items);
 	}
@@ -62,8 +62,8 @@ public class Atendimento {
 		return terminioAtendimento;
 	}
 
-	public BigDecimal getValorTotal() {
-		return valorTotal;
+	public BigDecimal getValorAtualizado() {
+		return valorAtualizado;
 	}
 
 	public StatusAtendimento getStatusAtendimento() {
@@ -127,7 +127,7 @@ public class Atendimento {
 	public void cancelar() {
 		
 		if(statusAtendimento != StatusAtendimento.AGUARDANDO_FILA) throw new  DomainException("So Pode Cancelar quem esta na fila");
-		if(!items.isEmpty()) throw new DomainException("So Pode Cancelar Clientes que Nao Contem Produtos Consumidos!");
+		if(!items.isEmpty()) throw new DomainException("So Pode Cancelar Clientes Que Não Contem Produtos Consumidos!");
 		
 		this.statusAtendimento=StatusAtendimento.CANCELADO;
 	}

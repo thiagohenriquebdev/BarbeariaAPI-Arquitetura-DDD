@@ -36,7 +36,7 @@ public class AlterarProduto {
 				.orElseThrow(() -> new ApplicationException("Categoria Não Encontrada"));
 		
 		//Validar Alteração nome vazia e null , quantidade <0 , valor <=0
-		produto.alterarNome(obj.nome(),obj.quantidade(),obj.valor());
+		produto.alterarProduto(obj.nome(),obj.valor(),obj.quantidade());
 		produto.alterarCategoria(categoria.getId());
 		
 
