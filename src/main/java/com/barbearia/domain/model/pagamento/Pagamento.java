@@ -19,8 +19,8 @@ public class Pagamento {
 	public Pagamento(PagamentoId id, AtendimentoId atendimentoId, BigDecimal valorTotal, StatusPagamento statusPagamento,
 			FormaPagamento formaPagamento) {
 		
-		if (valorTotal.compareTo(BigDecimal.ZERO) <= 0) {
-			throw new DomainException("Valor Total Nao Pode Ser Igual ou Menor Que $0.00");
+		if (valorTotal.compareTo(BigDecimal.ZERO) < 0) {
+			throw new DomainException("Valor Total Não Pode Ser Menor Que $0.00");
 		}
 		this.id = id;
 		this.atendimentoId = atendimentoId;

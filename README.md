@@ -27,6 +27,8 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 - **Adicionar produtos ao atendimento** com baixa de estoque validada no domínio.
 - **Remover um produto do atendimento**, devolvendo a quantidade ao estoque.
 - **Finalizar o atendimento** informando a forma de pagamento (`DINHEIRO`, `CARTAO` ou `PIX`): o valor total é somado a partir dos itens consumidos, e o pagamento é registrado como `PAGO`.
+- **Consultar os pagamentos**: listagem de todos e busca por ID, com o cliente, os horários, os itens consumidos e a forma de pagamento.
+- **Pagamento protegido no domínio:** não aceita confirmar sem forma de pagamento nem confirmar duas vezes.
 - **Resposta do atendimento com os itens**, o subtotal de cada produto e o valor total.
 - **CRUD completo** de produtos e categorias, e cadastro, consulta e alteração de clientes.
 - **Bean Validation nos requests** (`@Valid`, `@NotBlank`, `@NotNull`, `@Positive`), com as mensagens de cada campo devolvidas no JSON de erro.
@@ -96,11 +98,13 @@ src/main/java/com/barbearia
 | `PUT` | `/atendimento/{id}/cancelar` | Cancela um atendimento que ainda está na fila |
 | `DELETE` | `/atendimento/{id}` | Exclui um atendimento |
 
-### Finalização — `/atendimento/finalizar`
+### Finalização e pagamentos — `/atendimento/finalizar`
 
 | Método | Rota | Descrição |
 |---|---|---|
 | `POST` | `/atendimento/finalizar` | Finaliza o atendimento em andamento, soma o valor dos itens e registra o pagamento (`201 Created`) |
+| `GET` | `/atendimento/finalizar` | Lista todos os pagamentos |
+| `GET` | `/atendimento/finalizar/{id}` | Busca um pagamento pelo ID do pagamento |
 
 ### Produtos — `/produto`
 
@@ -197,16 +201,32 @@ Resposta → `201 Created`
 
 ```json
 {
-  "atendimento": "c7e1f0a2-3b4c-4d5e-8f9a-0b1c2d3e4f5a",
+  "atendimentoId": "c7e1f0a2-3b4c-4d5e-8f9a-0b1c2d3e4f5a",
+  "pagamentoId": "5d6e7f80-9a1b-4c2d-8e3f-4a5b6c7d8e9f",
   "nomeCliente": "João",
   "dataChegada": "12/12/2026 14:02:11",
   "inicioAtendimento": "12/12/2026 14:20:45",
   "terminioAtendimento": "12/12/2026 14:51:03",
-  "statusPagamento": "PAGO",
-  "formaPagamento": "PIX",
-  "valorTotal": 70.0
+  "status": "ATENDIMENTO_FINALIZADO",
+  "itens": [
+    {
+      "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+      "produtoId": "8b1d2c3e-4f5a-6b7c-8d9e-0f1a2b3c4d5e",
+      "quantidade": 2,
+      "valorUnitario": 35.0,
+      "subTotal": 70.0
+    }
+  ],
+  "valorTotal": 70.0,
+  "formaPagamento": "PIX"
 }
 ```
+
+Use o `pagamentoId` para buscar o pagamento em `GET /atendimento/finalizar/{id}`. Se o cliente não consumiu produtos, `itens` vem vazio e o `valorTotal` é `0`.
+
+**Listar os pagamentos** — `GET /atendimento/finalizar` → `200 OK`
+
+Devolve uma lista em que cada pagamento tem o mesmo formato da resposta acima.
 
 **Remover um item do atendimento** — `DELETE /atendimento/{id}/item/{itemId}` → `200 OK`
 
@@ -221,8 +241,8 @@ O `itemId` é o `id` de cada item na lista `itens`. A resposta é o atendimento 
 | Exceção | Status | Quando acontece |
 |---|---|---|
 | `MethodArgumentNotValidException` | `400 Bad Request` | Campo inválido no request (ex.: nome em branco, quantidade menor ou igual a 0) |
-| `DomainException` | `400 Bad Request` | Regra de negócio violada (ex.: chamar quem não está na fila, estoque insuficiente) |
-| `ApplicationException` | `404 Not Found` | Recurso não encontrado (ex.: produto ou atendimento inexistente) |
+| `DomainException` | `400 Bad Request` | Regra de negócio violada (ex.: chamar quem não está na fila, estoque insuficiente, confirmar um pagamento duas vezes) |
+| `ApplicationException` | `404 Not Found` | Recurso não encontrado (ex.: produto, atendimento ou pagamento inexistente) |
 | `InfrastructureException` | `404 Not Found` | Falha ao localizar o registro no banco |
 | `DataIntegrityViolationException` | `409 Conflict` | Conflito no banco (ex.: excluir uma categoria que tem produtos) |
 | `Exception` | `500 Internal Server Error` | Erro inesperado (retorna uma mensagem genérica) |
@@ -257,18 +277,26 @@ Nos erros `409` e `500`, a mensagem é genérica, para não expor detalhes inter
 
 ## ▶️ Como rodar
 
-**Pré-requisitos:** Java 25 e MySQL rodando na porta `3307` com um banco chamado `barbearia`.
+**Pré-requisito:** Java 25. Por padrão, a aplicação sobe com o perfil `test`, que usa o banco **H2 em memória**: não precisa instalar nada, mas os dados são apagados quando ela para.
 
 ```bash
 # 1. Clone o repositório
 git clone https://github.com/thiagohenriquebdev/BarbeariaAPI-Arquitetura-DDD.git
 cd BarbeariaAPI-Arquitetura-DDD
 
-# 2. Ajuste usuário e senha do MySQL em src/main/resources/application.properties
-
-# 3. Rode a aplicação
+# 2. Rode a aplicação
 ./mvnw spring-boot:run        # Linux/Mac
 mvnw.cmd spring-boot:run      # Windows
+```
+
+**Para usar o MySQL** e manter os dados, deixe o MySQL rodando na porta `3307` com um banco chamado `barbearia`, ajuste usuário e senha em `src/main/resources/application.properties` e ative um perfil diferente de `test`:
+
+```bash
+# Linux/Mac
+SPRING_PROFILES_ACTIVE=mysql ./mvnw spring-boot:run
+
+# Windows (PowerShell)
+$env:SPRING_PROFILES_ACTIVE="mysql"; ./mvnw.cmd spring-boot:run
 ```
 
 A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (`ddl-auto=update`). Para testar, abra o **Swagger** em `http://localhost:8080/swagger-ui.html` ou use o Postman/Insomnia com os exemplos acima.
@@ -279,9 +307,9 @@ A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (
 
 Os testes usam **JUnit 5**, **AssertJ** e **Mockito**. Os de repositório rodam com o banco **H2 em memória** (perfil `test`, configurado em `application-test.properties`), então não é preciso ter o MySQL rodando.
 
-- **Domínio** (`AtendimentoTest`, `CategoriaTest`, `ClienteTest`, `ProdutoTest`): criação das entidades e regras como a baixa de estoque.
+- **Domínio** (`AtendimentoTest`, `ItemAtendimentoTest`, `PagamentoTest`, `CategoriaTest`, `ClienteTest`, `ProdutoTest`): criação das entidades e regras como iniciar, finalizar e cancelar o atendimento, adicionar e remover produtos, baixar o estoque e confirmar o pagamento.
 - **Casos de uso** (`CategoriaServiceTest`, `ClienteServiceTest`, `ProdutoServiceTest`): cadastros com os repositórios simulados pelo Mockito.
-- **Repositórios** (`CategoriaRepositoryTest`, `ClienteRepositoryTest`, `ProdutoRepositoryTest`): salvar e buscar com `@DataJpaTest`, passando pelos mappers.
+- **Repositórios** (`AtendimentoRepositoryTest`, `PagamentoRepositoryTest`, `CategoriaRepositoryTest`, `ClienteRepositoryTest`, `ProdutoRepositoryTest`): salvar e buscar com `@DataJpaTest`, passando pelos mappers. Os de atendimento, categoria, cliente e produto também testam a exclusão.
 
 ```bash
 ./mvnw test        # Linux/Mac
@@ -304,7 +332,10 @@ mvnw.cmd test      # Windows
 - [x] Valores em `BigDecimal`
 - [x] Domínio sem setters públicos e sem anotações do JPA
 - [x] Testes dos casos de uso de cadastro com Mockito
-- [ ] Testes do fluxo de atendimento e da finalização
+- [x] Listar pagamentos e buscar por ID
+- [x] Testes de domínio e de repositório do atendimento e do pagamento
+- [ ] Testes da ordem da fila e do atendimento com itens no banco
+- [ ] Testes dos casos de uso de atendimento e finalização com Mockito
 - [ ] Testes dos controllers com MockMvc
 - [ ] `docker-compose` com o MySQL
 
