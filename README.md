@@ -35,7 +35,7 @@ O projeto é organizado em **camadas inspiradas em DDD** (`domain`, `application
 - **Status HTTP corretos:** `201 Created` nos cadastros, `200 OK` nas consultas e alterações, `204 No Content` nas exclusões.
 - **Documentação interativa com Swagger** (springdoc-openapi) para testar os endpoints pelo navegador.
 - **Valores em `BigDecimal`**, para não ter erro de arredondamento com dinheiro.
-- **Testes automatizados com JUnit 5 e Mockito**: regras de domínio, casos de uso de cadastro e repositórios (`@DataJpaTest` com banco H2 em memória).
+- **Testes automatizados com JUnit 5 e Mockito**: regras de domínio, casos de uso de cadastro e de atendimento, e repositórios (`@DataJpaTest` com banco H2 em memória).
 - **Tratamento global de exceções** com `@RestControllerAdvice`, convertendo cada tipo de erro no status HTTP adequado e devolvendo sempre o mesmo JSON de erro (`dataHora`, `status`, `erro`, `mensagem`, `caminho`).
 
 ---
@@ -308,7 +308,7 @@ A API sobe em `http://localhost:8080`. As tabelas são criadas automaticamente (
 Os testes usam **JUnit 5**, **AssertJ** e **Mockito**. Os de repositório rodam com o banco **H2 em memória** (perfil `test`, configurado em `application-test.properties`), então não é preciso ter o MySQL rodando.
 
 - **Domínio** (`AtendimentoTest`, `ItemAtendimentoTest`, `PagamentoTest`, `CategoriaTest`, `ClienteTest`, `ProdutoTest`): criação das entidades e regras como iniciar, finalizar e cancelar o atendimento, adicionar e remover produtos, baixar o estoque e confirmar o pagamento.
-- **Casos de uso** (`CategoriaServiceTest`, `ClienteServiceTest`, `ProdutoServiceTest`): cadastros com os repositórios simulados pelo Mockito.
+- **Casos de uso** (`AtendimentoServiceTest`, `CategoriaServiceTest`, `ClienteServiceTest`, `ProdutoServiceTest`): com os repositórios simulados pelo Mockito, testam os cadastros e o fluxo do atendimento: chamar o próximo, cancelar, excluir, e adicionar e remover produtos, conferindo a baixa e a devolução do estoque.
 - **Repositórios** (`AtendimentoRepositoryTest`, `PagamentoRepositoryTest`, `CategoriaRepositoryTest`, `ClienteRepositoryTest`, `ProdutoRepositoryTest`): salvar e buscar com `@DataJpaTest`, passando pelos mappers. Os de atendimento, categoria, cliente e produto também testam a exclusão.
 
 ```bash
@@ -334,8 +334,9 @@ mvnw.cmd test      # Windows
 - [x] Testes dos casos de uso de cadastro com Mockito
 - [x] Listar pagamentos e buscar por ID
 - [x] Testes de domínio e de repositório do atendimento e do pagamento
+- [x] Testes dos casos de uso de atendimento com Mockito (chamar, cancelar, excluir, adicionar e remover produto)
 - [ ] Testes da ordem da fila e do atendimento com itens no banco
-- [ ] Testes dos casos de uso de atendimento e finalização com Mockito
+- [ ] Testes da finalização com pagamento e dos cenários de erro do atendimento com Mockito
 - [ ] Testes dos controllers com MockMvc
 - [ ] `docker-compose` com o MySQL
 

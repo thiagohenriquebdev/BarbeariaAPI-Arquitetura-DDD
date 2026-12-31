@@ -44,6 +44,7 @@ public class ClienteServiceTest {
 		AtendimentoResponse response = cadastrarCliente.salvar(new ClienteRequest("Thiago"));
 		
 		assertThat(response.nomeCliente()).isEqualTo("Thiago");	
+		assertThat(response.dataChegada()).isNotNull();
 		verify(clienteRepository).salvar(any(Cliente.class));
 		verify(atendimentoRepository).salvar(any(Atendimento.class));
 
