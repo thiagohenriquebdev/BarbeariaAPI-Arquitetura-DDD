@@ -1,7 +1,9 @@
 package com.barbearia.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -23,6 +25,7 @@ import com.barbearia.application.usecase.atendimento.ChamarProximoCliente;
 import com.barbearia.application.usecase.atendimento.ExcluirAtendimento;
 import com.barbearia.application.usecase.atendimento.RemoverProdutoAtendimento;
 import com.barbearia.domain.enums.StatusAtendimento;
+import com.barbearia.domain.exception.DomainException;
 import com.barbearia.domain.model.atendimento.Atendimento;
 import com.barbearia.domain.model.atendimento.ItemAtendimento;
 import com.barbearia.domain.model.categoria.Categoria;
@@ -37,10 +40,10 @@ import com.barbearia.domain.repository.ProdutoRepository;
 public class AtendimentoServiceTest {
 
 	@Mock
-	private AtendimentoRepository atendimentoRepository;
+	AtendimentoRepository atendimentoRepository;
 
 	@Mock
-	private ClienteRepository clienteRepository;
+	ClienteRepository clienteRepository;
 
 	@Mock
 	ProdutoRepository produtoRepository;
@@ -59,7 +62,7 @@ public class AtendimentoServiceTest {
 
 	@InjectMocks
 	RemoverProdutoAtendimento removerProdutoAtendimento;
-	
+
 	@InjectMocks
 	ExcluirAtendimento excluirAtendimento;
 
@@ -88,6 +91,28 @@ public class AtendimentoServiceTest {
 		assertThat(response.status()).isEqualTo(StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO);
 		assertThat(response.inicioAtendimento()).isNotNull();
 		verify(atendimentoRepository).salvar(any(Atendimento.class));
+
+	}
+
+	@Test
+	@DisplayName("Nao Deve Chamar Proximo")
+	public void naoDeveChamarProximo() {
+
+		Cliente cliente = new Cliente("Thiago");
+
+		Atendimento atendimento = new Atendimento((cliente.getId()));
+
+		atendimento.iniciarAtendimento();
+
+		when(atendimentoRepository
+				.findFirstStatusAtendimentoOrderByDataChegadaAsc(StatusAtendimento.ATENDIMENTO_EM_ANDAMENTO))
+				.thenReturn(Optional.of(atendimento));
+
+		DomainException erro = assertThrows(DomainException.class, () -> chamarProximoCliente.chamar());
+
+		assertThat(erro.getMessage())
+				.isEqualTo("Ja Existe um Atendimento em Andamento Finalize Primeiro Pra Depois Chamar o Proximo");
+		verify(atendimentoRepository, never()).salvar(any());
 
 	}
 
@@ -140,6 +165,33 @@ public class AtendimentoServiceTest {
 	}
 
 	@Test
+	@DisplayName ("Quantidade insuficiente")
+	void naoTemQuantidade() {
+
+		Cliente cliente = new Cliente("Thiago");
+
+		Atendimento atendimento = new Atendimento((cliente.getId()));
+
+		Categoria categoria = new Categoria("Bebidas");
+
+		Produto produto = new Produto("Coca-Cola", new BigDecimal("8.0"), 2, categoria.getId());
+
+		when(produtoRepository.findById(produto.getId())).thenReturn(Optional.of(produto));
+
+		when(atendimentoRepository.findById(atendimento.getId())).thenReturn(Optional.of(atendimento));
+
+
+		DomainException erro = assertThrows(DomainException.class,
+				() -> 
+		adicionarProdutoAoAtendimento.adicionar(atendimento.getId().id(),new AdicionarProdutoRequest(produto.getId().valor(), 8)));
+		
+		assertThat(erro.getMessage()).isEqualTo("Quantidade insuficiente");
+		verify(produtoRepository , never()).salvar(any());
+		verify(atendimentoRepository , never()).salvar(any());
+		
+	}
+
+	@Test
 	@DisplayName("Deve Remover o Produto no  Atendimento")
 	public void deveRemoverProduto() {
 
@@ -181,11 +233,10 @@ public class AtendimentoServiceTest {
 		Cliente cliente = new Cliente("Thiago");
 
 		Atendimento atendimento = new Atendimento((cliente.getId()));
-		
+
 		when(atendimentoRepository.findById(atendimento.getId())).thenReturn(Optional.of(atendimento));
-		
+
 		excluirAtendimento.excluir(atendimento.getId().id());
-		
 
 		verify(atendimentoRepository).remove(atendimento.getId());
 		verify(clienteRepository).remove(cliente.getId());

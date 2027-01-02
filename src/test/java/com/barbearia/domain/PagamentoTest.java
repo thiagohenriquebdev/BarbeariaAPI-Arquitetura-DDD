@@ -75,5 +75,20 @@ public class PagamentoTest {
 		
 		assertThat(erro.getMessage()).isEqualTo("Necessario Informa A forma de pagamento");
 	}
+	
+	@Test
+	@DisplayName ("Pagamento ja foi confirmado")
+	void naoDeveConfirmaPagamento() {
+		Pagamento pagamento = new Pagamento(new AtendimentoId(),new BigDecimal("5.00"),FormaPagamento.PIX);
+		
+		pagamento.confirma(pagamento.getFormaPagamento());
+		
+		DomainException erro = assertThrows(DomainException.class, () -> pagamento.confirma(pagamento.getFormaPagamento()));
+		
+		assertThat(erro.getMessage()).isEqualTo("Pagamento ja foi Confirmado");
+		
+	}
+	
+	
 
 }

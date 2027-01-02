@@ -124,6 +124,22 @@ public class AtendimentoTest {
 	}
 	
 	@Test
+	@DisplayName("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.")
+	void naoDeveExcluirAtendimento() {
+		
+		Atendimento atendimento = new Atendimento(new ClienteId());
+		
+		Produto produto = new Produto("Coca-Cola",new BigDecimal("5.0"), 2, new CategoriaId());
+		
+		atendimento.adicionarProduto(produto.getId(), 1, produto.getValor());
+		
+		DomainException erro = assertThrows(DomainException.class,() -> atendimento.excluirAtendimento());
+		
+		assertThat(erro.getMessage()).isEqualTo("E Possivel Excluir Atendimento Somente sem Produtos Adicionados.");
+		
+	}
+	
+	@Test
 	@DisplayName("Nao Deve Finalizar Atendimento Sem Passar Por Atendimento")
 	void naoDeveFinalizarAtendimento() {
 		
